@@ -952,14 +952,25 @@ final class RaidCalculator2UITests: XCTestCase {
         XCTAssertEqual(nasCapacity(app), tb(16))
     }
 
-    /// A stored value from 1.5 ("synology") opens the RAID tab. (Review Focus 5)
+    /// A stored value from 1.5 ("synology") opens the first tab, NAS. (Review Focus 5)
     @MainActor
-    func testUnknownStoredTabOpensRaidTab() throws {
+    func testUnknownStoredTabOpensNASTab() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-selectedTab", "synology", "-AppleLanguages", "(en)"]
         app.launch()
-        XCTAssertTrue(app.segmentedControls.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(tabButton("RAID", in: app).isSelected)
+        XCTAssertTrue(tabButton("NAS", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(tabButton("NAS", in: app).isSelected)
+    }
+
+    /// NAS is the first tab and RAID the second, and a fresh install opens on NAS.
+    @MainActor
+    func testNASIsTheFirstTab() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        app.launch()
+        let nas = tabButton("NAS", in: app), raid = tabButton("RAID", in: app)
+        XCTAssertTrue(nas.waitForExistence(timeout: 5))
+        XCTAssertLessThan(nas.frame.minX + nas.frame.minY, raid.frame.minX + raid.frame.minY)
     }
 
     /// FR-14: on a wide iPad the answer sits beside the inputs, so both are

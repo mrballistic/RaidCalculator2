@@ -11,6 +11,7 @@ On branch `spike/datasheet`. Not tagged or uploaded yet.
 - **QNAP** joins the NAS tab, with the same rules as the site: QTS and QuTS hero, RAID 1, 5, 6, 10, 50 and 60, plus Triple Mirror and RAID-TP on QuTS hero. Every drive counts as the smallest one installed, and RAID 50 and 60 take 2 to 10 subgroups. Translated into all eleven languages.
 - **iPad shows the info on the page.** In two columns the notes for the level or system sit in a full-width band under the calculator, as on the site, and the info button scrolls to them. iPhone keeps the sheet.
 - **NAS Calculator** is the name on the home screen, matching the site. The App Store name is changed in App Store Connect.
+- **NAS is the first tab** and RAID the second. A fresh install opens on NAS, as does anyone who never switched tabs; a stored choice is kept, and an unknown stored value now opens NAS.
 - **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com, a share button, and the version with its build number. The build number is the commit count, set by `deploy.yml` and `scripts/ios-testflight.sh`, so a TestFlight build can be matched to its commit; a build run from Xcode shows 1.
 
 **Fixed**

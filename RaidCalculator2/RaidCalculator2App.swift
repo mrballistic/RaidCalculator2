@@ -9,7 +9,7 @@ import SwiftUI
 
 @main
 struct RaidCalculator2App: App {
-    @AppStorage("selectedTab") private var selectedTab = "raid"
+    @AppStorage("selectedTab") private var selectedTab = "nas"
 
     var body: some Scene {
         WindowGroup {

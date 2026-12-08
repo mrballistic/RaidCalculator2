@@ -594,7 +594,7 @@ struct DatasheetBayDiagram: View {
 
 /// The system tab bar and navigation bars, with Archivo titles and the accent tint.
 struct DatasheetRoot: View {
-    @AppStorage("selectedTab") private var selectedTab = "raid"
+    @AppStorage("selectedTab") private var selectedTab = "nas"
 
     init() {
         let bar = UINavigationBar.appearance()
@@ -604,16 +604,16 @@ struct DatasheetRoot: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab("tab_raid".localized(), systemImage: "square.stack.3d.up", value: "raid") {
-                NavigationStack { DatasheetRAIDView() }
-            }
             Tab("tab_nas".localized(), systemImage: "externaldrive.connected.to.line.below", value: "nas") {
                 NavigationStack { DatasheetNASView() }
+            }
+            Tab("tab_raid".localized(), systemImage: "square.stack.3d.up", value: "raid") {
+                NavigationStack { DatasheetRAIDView() }
             }
         }
         .tint(DS.accent)
         .onAppear {
-            if !["raid", "nas"].contains(selectedTab) { selectedTab = "raid" }
+            if !["raid", "nas"].contains(selectedTab) { selectedTab = "nas" }
         }
     }
 }
