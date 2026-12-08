@@ -71,7 +71,9 @@ struct DatasheetInfoSheet: View {
                 } header: {
                     DSFormHeader(title: "about_app".localized())
                 } footer: {
-                    DSVersionLine().dsFooter(bottom: 8)
+                    // The sheet's bottom corners follow the screen's, and the system
+                    // draws them; the space below keeps the version clear of the curve.
+                    DSVersionLine().dsFooter(bottom: 36)
                 }
             }
             .dsForm()

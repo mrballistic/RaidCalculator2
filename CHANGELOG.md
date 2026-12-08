@@ -12,7 +12,7 @@ On branch `spike/datasheet`. Not tagged or uploaded yet.
 - **iPad shows the info on the page.** In two columns the notes for the level or system sit in a full-width band under the calculator, as on the site, and the info button scrolls to them. iPhone keeps the sheet.
 - **NAS Calculator** is the name on the home screen, matching the site. The App Store name is changed in App Store Connect.
 - **NAS is the first tab** and RAID the second. A fresh install opens on NAS, as does anyone who never switched tabs; a stored choice is kept, and an unknown stored value now opens NAS.
-- **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com, a share button, and the version with its build number. The build number is the commit count, set by `deploy.yml` and `scripts/ios-testflight.sh`, so a TestFlight build can be matched to its commit; a build run from Xcode shows 1.
+- **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com and a share link (plain accent text that grows with Dynamic Type and stacks when it no longer fits side by side), and the version with its build number. The build number is the commit count, set by `deploy.yml` and `scripts/ios-testflight.sh`, so a TestFlight build can be matched to its commit; a build run from Xcode shows 1.
 
 **Fixed**
 
