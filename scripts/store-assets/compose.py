@@ -23,7 +23,7 @@ import re
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageChops
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 RAW = os.path.join(REPO, "marketing/screenshots/1.7.0/raw")
@@ -48,7 +48,10 @@ NO_ARCHIVO = {"ru"}  # Archivo has no Cyrillic; those headlines stay in SF Pro
 DEVICES = {
     "iphone": {"radius": 0.141, "bezel": 0.024, "island": True},
     "ipad": {"radius": 0.035, "bezel": 0.030, "island": False},
-    "duo-outer": {"radius": 0.090, "bezel": 0.024, "island": False},
+    # The closed Duo: the hinge runs down the left, so those two corners are all but square.
+    # Both radii are measured from the Simulator's own mask for this display
+    # (iPhone Duo.simdevicetype, framebufferMask: 5 and 59 px on a 466 px side).
+    "duo-outer": {"radius": 0.127, "bezel": 0.024, "island": False, "hinge_radius": 0.011},
     "duo-inner": {"radius": 0.060, "bezel": 0.020, "island": False},
 }
 BEZEL = (0x0A, 0x0A, 0x0B)
@@ -180,10 +183,26 @@ def draw_lines(d, lines, f, ink, box_x, box_w, top, align, leading=1.08):
     return step * len(lines) - (step - asc - desc)
 
 
+def draw_corners(d, box, radii, fill=255):
+    """A rectangle with its own radius at each corner: (top left, top right,
+    bottom right, bottom left). Drawn as the overlap of one rounded rect per
+    distinct radius, each rounding only the corners that have it."""
+    x0, y0, x1, y1 = box
+    m = None
+    for r in set(radii):
+        layer = Image.new("L", d.im.size, 0)
+        ImageDraw.Draw(layer).rounded_rectangle(
+            [x0, y0, x1, y1], radius=r, fill=255, corners=tuple(c == r for c in radii))
+        m = layer if m is None else ImageChops.darker(m, layer)
+    d.bitmap((0, 0), m, fill=fill)
+
+
 def rounded_mask(size, radius):
+    """`radius` is one number, or four: (top left, top right, bottom right, bottom left)."""
     w, h = size
+    radii = radius if isinstance(radius, tuple) else (radius,) * 4
     big = Image.new("L", (w * SS, h * SS), 0)
-    ImageDraw.Draw(big).rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=radius * SS, fill=255)
+    draw_corners(ImageDraw.Draw(big), [0, 0, w * SS - 1, h * SS - 1], tuple(r * SS for r in radii))
     return big.resize(size, Image.LANCZOS)
 
 
@@ -200,8 +219,15 @@ def device(shot, screen_w, kind):
     bezel = max(4, round(short * spec["bezel"]))
     W, H = screen.width + 2 * bezel, screen.height + 2 * bezel
     body = Image.new("RGBA", (W, H), BEZEL + (0,))
-    body.putalpha(rounded_mask((W, H), r + bezel))
-    body.paste(screen, (bezel, bezel), rounded_mask(screen.size, r))
+    inner = outer = None
+    if "hinge_radius" in spec:
+        # The hinge side: the left in portrait; the bottom once rotated left into landscape.
+        hr = round(short * spec["hinge_radius"])
+        portrait = screen.height > screen.width
+        inner = (hr, r, r, hr) if portrait else (r, r, hr, hr)
+        outer = tuple(c if c == hr else c + bezel for c in inner)
+    body.putalpha(rounded_mask((W, H), outer or r + bezel))
+    body.paste(screen, (bezel, bezel), rounded_mask(screen.size, inner or r))
     if spec["island"] and screen.height > screen.width:
         iw, ih = screen.width * 0.286, screen.width * 0.084
         top = bezel + screen.width * 0.025
@@ -211,7 +237,7 @@ def device(shot, screen_w, kind):
             [x0 * SS, top * SS, (x0 + iw) * SS, (top + ih) * SS], radius=ih / 2 * SS, fill=255)
         isl = isl.resize((W, H), Image.LANCZOS)
         body.paste(Image.new("RGBA", (W, H), (0, 0, 0, 255)), (0, 0), isl)
-    body.info["radius"] = r + bezel
+    body.info["radius"] = outer or r + bezel
     return body
 
 
@@ -230,13 +256,14 @@ def long_shadow(canvas, x, y, w, h, radius):
     W, H = canvas.size
     k = SHADOW_SS
     L = SHADOW_LENGTH * min(w, h) * k
-    x0, y0, x1, y1, r = x * k, y * k, (x + w) * k, (y + h) * k, radius * k
+    x0, y0, x1, y1 = x * k, y * k, (x + w) * k, (y + h) * k
+    radii = tuple(r * k for r in (radius if isinstance(radius, tuple) else (radius,) * 4))
     m = Image.new("L", (W * k, H * k), 0)
     d = ImageDraw.Draw(m)
     for t in (0, L):
-        d.rounded_rectangle([x0 + t, y0 + t, x1 + t, y1 + t], radius=r, fill=255)
-    c = r * (1 - 2 ** -0.5)
-    tr, bl = (x1 - c, y0 + c), (x0 + c, y1 - c)
+        draw_corners(d, [x0 + t, y0 + t, x1 + t, y1 + t], radii)
+    ctr, cbl = (r * (1 - 2 ** -0.5) for r in (radii[1], radii[3]))
+    tr, bl = (x1 - ctr, y0 + ctr), (x0 + cbl, y1 - cbl)
     d.polygon([tr, (tr[0] + L, tr[1] + L), (bl[0] + L, bl[1] + L), bl], fill=255)
     m = m.resize((W, H), Image.LANCZOS).point(lambda a: round(a * SHADOW_ALPHA))
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 255))
@@ -405,7 +432,7 @@ for _size in ((1206, 2622), (1179, 2556)):
 
 
 # 1.7.1: the iPhone and iPad sets in every other language the app ships in,
-# captured by capture_localized.sh. Duo stays English. Terms follow each
+# captured by capture_localized.sh, and Duo by capture_duo.sh. Terms follow each
 # language's own strings in the app (Bahías, Baies, Alloggiamenti, ベイ…).
 FIX = "One tap to a valid setup"
 BAYS = "Up to 30 bays, drawn to scale"
@@ -446,7 +473,14 @@ HEADLINES["ru"] = {
     FIX: "Рабочая конфигурация одним касанием",
     BAYS: "До 30 отсеков в точном масштабе",
 }
-LOCALIZED_SETS = ("iphone-", "ipad-", "duo-outer-1398x2034")  # Duo: the closed display only
+for _lang, _text in {
+    "es": "Hecho para iPhone Duo", "fr": "Conçu pour iPhone Duo", "it": "Progettato per iPhone Duo",
+    "ja": "iPhone Duoに|最適化", "de": "Entwickelt für iPhone Duo", "zh-Hant": "專為|iPhone Duo|打造",
+    "zh-Hans": "专为|iPhone Duo|打造", "ko": "iPhone Duo에 최적화", "pt-BR": "Feito para iPhone Duo",
+    "ru": "Создано для iPhone Duo",
+}.items():
+    HEADLINES[_lang][DUO] = _text
+LOCALIZED_SETS = ("iphone-", "ipad-", "duo-")  # a Duo set is composed once its raws exist
 # The localized usable-space capture is unscrolled, with the large title
 # showing, so its key content (“16 TB” through “Drive Failures Tolerated”)
 # sits lower than in the English one.

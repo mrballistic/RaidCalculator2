@@ -9,21 +9,26 @@
 # capture's size and that the display isn't dark, overrides the status bar,
 # launches the app into each scene in light and dark, captures, and composes.
 #
-# Raws go to marketing/screenshots/1.7.0/raw/duo-<display>-<WxH>/NN-scene-<mode>.png
+# Raws go to marketing/screenshots/$VERSION/raw/<lang>/duo-<display>-<WxH>/NN-scene-<mode>.png
 # and are never overwritten (a re-run adds -v2, -v3...). Composed images go to
-# marketing/screenshots/1.7.0/store/<same set>/, plus a contact sheet.
+# marketing/screenshots/$VERSION/store/<lang>/<same set>/, plus a contact sheet.
 #
-# Env: DUO_UDID (default: RAID Duo), PY (default: /tmp/raid-assets/venv/bin/python),
-# L10N=<lang> (es fr it ja de zh-Hant zh-Hans ko pt-BR ru) for 1.7.1's localized
-# sets: raws in marketing/screenshots/1.7.1/raw/<lang>/, composed with that
-# language's headlines. Only the app runs in <lang>; the Simulator's own
-# language is left alone so the pose survives.
+# Env: VERSION (default 2.0: the Datasheet look),
+# DUO_UDID (default: the newest Simulator named "RAID Duo"),
+# PY (default: /tmp/raid-store/venv/bin/python),
+# L10N=<lang> (en es fr it ja de zh-Hant zh-Hans ko pt-BR ru; default en). Only the
+# app runs in <lang>; the Simulator's own language is left alone so the pose
+# survives, which is why every language can be captured without re-posing.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-U="${DUO_UDID:-E9EE5C1F-BDED-41CD-9C51-CDCA75209EE7}"
-PY="${PY:-/tmp/raid-assets/venv/bin/python}"
+VERSION="${VERSION:-2.0}"
+LANG_CODE="${L10N:-en}"
+# The newest Simulator with this name, so the script survives a recreated device.
+U="${DUO_UDID:-$(xcrun simctl list devices available | sed -n 's/^ *RAID Duo (\([0-9A-F-]*\)).*/\1/p' | tail -1)}"
+[ -n "$U" ] || { echo "no Simulator named RAID Duo: xcrun simctl create 'RAID Duo' 'iPhone Duo', or set DUO_UDID" >&2; exit 1; }
+PY="${PY:-/tmp/raid-store/venv/bin/python}"
 BUNDLE=53Q4825KDF
 TMP="$(mktemp -d /tmp/raid-duo.XXXXXX)"
 
@@ -35,15 +40,15 @@ case "${1:-}" in
   *) echo "usage: $0 outer-portrait|outer-landscape|inner-portrait|inner-landscape" >&2; exit 2 ;;
 esac
 SET="duo-${1%%-*}-${W}x${H}"
-if [ -n "${L10N:-}" ]; then RAW="$REPO/marketing/screenshots/1.7.1/raw/$L10N/$SET"; COMPOSE=(--lang "$L10N")
-else RAW="$REPO/marketing/screenshots/1.7.0/raw/$SET"; COMPOSE=(); fi
+RAW="$REPO/marketing/screenshots/$VERSION/raw/$LANG_CODE/$SET"
+COMPOSE=(--version "$VERSION" --lang "$LANG_CODE")
 
-[ -x "$PY" ] || { echo "Pillow venv missing: python3 -m venv /tmp/raid-assets/venv && /tmp/raid-assets/venv/bin/pip install pillow" >&2; exit 1; }
+[ -x "$PY" ] || { echo "Pillow venv missing: python3 -m venv /tmp/raid-store/venv && /tmp/raid-store/venv/bin/pip install pillow" >&2; exit 1; }
 xcrun simctl list devices | grep -q "$U) (Booted)" || { echo "Device $U is not booted. Boot RAID Duo in Simulator first." >&2; exit 1; }
 xcrun simctl get_app_container "$U" "$BUNDLE" >/dev/null 2>&1 || {
   echo "RAID Calculator is not installed on $U. Build and install it, e.g.:" >&2
-  echo "  xcodebuild -project \"$REPO/RAID Calculator.xcodeproj\" -scheme \"RAID Calc\" -destination id=$U -derivedDataPath /tmp/raid-assets/dd build" >&2
-  echo "  xcrun simctl install $U \"/tmp/raid-assets/dd/Build/Products/Debug-iphonesimulator/RAID Calc.app\"" >&2
+  echo "  xcodebuild -project \"$REPO/RAID Calculator.xcodeproj\" -scheme \"RAID Calc\" -destination id=$U -derivedDataPath /tmp/raid-store/dd build" >&2
+  echo "  xcrun simctl install $U \"/tmp/raid-store/dd/Build/Products/Debug-iphonesimulator/RAID Calc.app\"" >&2
   exit 1; }
 
 # The display to capture, found by its native width (outer 1398, inner 2007).
@@ -83,7 +88,6 @@ check "$TMP/probe.png"
 xcrun simctl status_bar "$U" override --time 9:41 --batteryState discharging --batteryLevel 100 --cellularBars 4 --wifiBars 3
 
 hex() { printf '%s' "$1" | xxd -p | tr -d '\n'; }
-LANG_CODE="${L10N:-en}"
 case "$LANG_CODE" in
   en) LOC=en_US ;; es) LOC=es_ES ;; fr) LOC=fr_FR ;; it) LOC=it_IT ;; ja) LOC=ja_JP ;; de) LOC=de_DE ;;
   zh-Hant) LOC=zh_TW ;; zh-Hans) LOC=zh_CN ;; ko) LOC=ko_KR ;; pt-BR) LOC=pt_BR ;; ru) LOC=ru_RU ;;
