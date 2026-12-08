@@ -105,3 +105,23 @@ The script checks the capture size matches the pose and that the display is lit,
 - Headlines are in `HEADLINES` in `compose.py`. Chinese and Japanese mark their allowed line breaks with `|`, between phrases.
 - The headline faces are Hiragino Sans W7 (ja), PingFang TC/SC Semibold (zh) and Apple SD Gothic Neo Bold (ko).
 - English and every Duo set stay as in 1.7.0.
+
+## 2.0: the Datasheet look, every language
+
+From 2.0 the sets live under `marketing/screenshots/2.0/`, English included (`raw/en`, `store/en`), and wear the app’s new look:
+
+- Backgrounds are the Datasheet paper `#F7F3EA` (ink type) and accent `#C22500` (paper type), alternating where orange and indigo did. Headers are on paper.
+- Headlines are Archivo ExtraBold, the app’s bundled face. Russian stays in SF Pro (Archivo has no Cyrillic), Japanese and Korean keep their faces, and Chinese uses Heiti TC Medium and Hiragino Sans GB W6 when the static PingFang asset is missing: macOS 27 ships PingFang only in a variable format Pillow cannot read.
+- Same scenes and headlines as 1.7.1.
+
+```bash
+python3 -m venv /tmp/raid-store/venv && /tmp/raid-store/venv/bin/pip install pillow
+scripts/store-assets/capture_localized.sh iphone en          # dry-run one language first
+scripts/store-assets/capture_localized.sh iphone es fr it ja de zh-Hant zh-Hans ko pt-BR ru
+scripts/store-assets/capture_localized.sh ipad en es fr it ja de zh-Hant zh-Hans ko pt-BR ru
+for l in en es fr it ja de zh-Hant zh-Hans ko pt-BR ru; do
+  /tmp/raid-store/venv/bin/python scripts/store-assets/compose.py --version 2.0 --lang $l --only header --headers --contact
+done
+```
+
+`VERSION` (default 2.0) and `WORK` (default `/tmp/raid-store`) are read from the environment, and the Simulators are found by name (“iPhone 17 Pro Max”, “iPad Pro 13-inch (M5)”). A run takes four to eight minutes per language. Look at every raw afterwards: the first capture after a Simulator reboot once caught the app mid-launch, which is why the test now waits three seconds. The Duo sets are not redone for 2.0 yet; their pose has to be set by hand.

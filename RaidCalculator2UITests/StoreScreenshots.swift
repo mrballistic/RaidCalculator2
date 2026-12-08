@@ -131,8 +131,11 @@ final class StoreScreenshots: XCTestCase {
 
     @MainActor
     private func save(_ scene: String, _ app: XCUIApplication) {
-        // Let transitions and number animations finish.
-        Thread.sleep(forTimeInterval: 1.5)
+        // Let the launch zoom, transitions and number animations finish. Right after the
+        // Simulator boots the launch animation alone can outlast 1.5 s, and the capture
+        // then shows the app still growing out of the Home Screen.
+        _ = app.wait(for: .runningForeground, timeout: 10)
+        Thread.sleep(forTimeInterval: 3)
         let url = URL(fileURLWithPath: directory).appendingPathComponent("\(scene)-\(mode).png")
         do {
             try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)

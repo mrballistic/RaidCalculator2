@@ -28,8 +28,9 @@ struct InfoTopic {
         )
     }
 
-    static func system(_ system: NASSystem) -> InfoTopic {
-        InfoTopic(title: system.displayName, keyPrefix: system.stringKeyPrefix, ratings: nil, footnoteKey: system.notAffiliatedKey)
+    /// `qnapOS` matters only for QNAP, whose two operating systems have a sheet each.
+    static func system(_ system: NASSystem, qnapOS: QNAPOS = .qts) -> InfoTopic {
+        InfoTopic(title: system.infoTitle(qnapOS: qnapOS), keyPrefix: system.infoKeyPrefix(qnapOS: qnapOS), ratings: nil, footnoteKey: system.notAffiliatedKey)
     }
 }
 

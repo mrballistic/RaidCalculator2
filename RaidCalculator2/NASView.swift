@@ -110,7 +110,7 @@ struct NASView: View {
                 }
                 .accessibilityIdentifier("zfsLevel")
                 .sensoryFeedback(.selection, trigger: viewModel.settings.zfsParity)
-            case .btrfs:
+            case .btrfs, .qnap:
                 EmptyView()
             }
         }

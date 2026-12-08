@@ -68,7 +68,14 @@ final class RaidCalculator2UITests: XCTestCase {
     /// unless it is actually showing.
     @MainActor
     private func skipUnlessTwoColumns(_ app: XCUIApplication) throws {
-        try XCTSkipUnless(app.otherElements["twoColumnLayout"].waitForExistence(timeout: 3), "two-column layout not showing")
+        try XCTSkipUnless(app.descendants(matching: .any)["twoColumnLayout"].waitForExistence(timeout: 3), "two-column layout not showing")
+    }
+
+    /// In two columns (iPad) the notes are a band on the page and the info
+    /// button scrolls to it; one column (iPhone) opens them as a sheet.
+    @MainActor
+    private func showsNotesOnPage(_ app: XCUIApplication) -> Bool {
+        app.descendants(matching: .any)["twoColumnLayout"].waitForExistence(timeout: 2)
     }
 
     /// At the largest text size a rating row still reads as one phrase and
@@ -86,15 +93,32 @@ final class RaidCalculator2UITests: XCTestCase {
         let app = launchApp(contentSize: "UICTContentSizeCategoryAccessibilityXXXL")
         let row = speedRow(app)
         XCTAssertTrue(row.label.hasPrefix("Speed, 3 of 5, "), row.label)
-        XCTAssertGreaterThan(row.frame.height, normalHeight * 3, "title, stars and word are all at the large size")
-        XCTAssertLessThan(row.frame.height, normalHeight * 4.5, "stacked rows don't wrap inside a squeezed column")
+        XCTAssertGreaterThan(row.frame.height, normalHeight * 2.5, "title and word are at the large size, stacked around the squares")
+        XCTAssertLessThan(row.frame.height, 260, "stacked rows don't wrap inside a squeezed column")  // wrapped measured about 410
+    }
+
+    /// The drive size field, clear of the floating tab bar. At launch the row
+    /// sits under the bar, where a tap lands on the bar instead; a short drag
+    /// brings it up without scrolling the answer away.
+    @MainActor
+    private func sizeField(_ app: XCUIApplication) -> XCUIElement {
+        let field = app.textFields["driveSizeField"]
+        if field.waitForExistence(timeout: 5), let bar = tabBarFrame(in: app),
+           bar.midY > app.windows.firstMatch.frame.midY, field.frame.maxY > bar.minY - 8, !app.keyboards.firstMatch.exists {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            from.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
+        }
+        return field
     }
 
     /// The combined VoiceOver element for the answer, which reads
     /// “Usable Capacity, 12 TB, of 16 TB raw · 75% efficient”.
     @MainActor
     private func capacity(_ app: XCUIApplication) -> String {
-        app.staticTexts.matching(identifier: "usableCapacity").firstMatch.label
+        let figure = app.staticTexts.matching(identifier: "usableCapacity").firstMatch
+        // The Form drops the answer's row once it has scrolled well off screen.
+        for _ in 0..<4 where !figure.exists { app.swipeDown() }
+        return figure.label
     }
 
     /// The stepper reads “Number of Drives, 5”; the count is the last component.
@@ -112,7 +136,7 @@ final class RaidCalculator2UITests: XCTestCase {
         let row = app.descendants(matching: .any).matching(identifier: "failuresTolerated").firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         XCTAssertEqual(row.label, "Drive Failures Tolerated, 1")
-        XCTAssertLessThan(row.frame.height, 34, "one line")
+        XCTAssertLessThan(row.frame.height, 56, "one line")  // a 30 pt line in a padded row; two lines pass 70
         app.terminate()
 
         let raid10 = launchApp(level: "R 10", drives: 8)
@@ -120,13 +144,14 @@ final class RaidCalculator2UITests: XCTestCase {
         XCTAssertTrue(conditional.waitForExistence(timeout: 5))
         XCTAssertTrue(conditional.label.contains("Up to 4"), conditional.label)
         XCTAssertTrue(conditional.label.contains("depends on which drives fail"), conditional.label)
-        XCTAssertGreaterThan(conditional.frame.height, 34, "stacked")
+        XCTAssertGreaterThan(conditional.frame.height, 56, "stacked")
     }
 
     @MainActor
     func testAppLaunchesSuccessfully() throws {
         let app = launchApp()
-        XCTAssertTrue(app.navigationBars["RAID Calculator"].waitForExistence(timeout: 5))
+        // The large title names the level being calculated.
+        XCTAssertTrue(app.navigationBars["RAID 5"].waitForExistence(timeout: 5))
         XCTAssertTrue(capacity(app).hasPrefix("Usable Capacity, 12 TB,"), capacity(app))
         XCTAssertTrue(app.staticTexts["Number of Drives"].exists)
         XCTAssertTrue(app.staticTexts["Drive Size"].exists)
@@ -165,7 +190,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeInput() throws {
         let app = launchApp()
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.clearAndEnterText(text: "8")
@@ -178,7 +203,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeReplacedAfterTappingMiddle() throws {
         let app = launchApp()
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
@@ -191,7 +216,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeCanBeCleared() throws {
         let app = launchApp()
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
@@ -205,18 +230,18 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testEmptyDriveSizeShowsPrompt() throws {
         let app = launchApp()
-        let field = app.textFields["driveSizeField"]
+        let field = sizeField(app)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(XCUIKeyboardKey.delete.rawValue)
         let prompt = app.descendants(matching: .any).matching(identifier: "enterDriveSize").firstMatch
-        XCTAssertTrue(prompt.waitForExistence(timeout: 2))
-        // The card can sit under the keyboard; the section footer is beside the field.
+        // The answer, and the prompt above it, scroll off while the field is
+        // being edited; the section footer is beside the field.
         let footerPrompt = app.staticTexts["enterDriveSizeFooter"]
         XCTAssertTrue(footerPrompt.waitForExistence(timeout: 2))
         XCTAssertTrue(footerPrompt.isHittable, "the footer prompt shows above the keyboard")
         field.typeText("0")
-        XCTAssertTrue(prompt.exists, "0 isn't a drive size")
+        XCTAssertTrue(footerPrompt.exists, "0 isn't a drive size")
         app.toolbars.buttons["Done"].tap()
         // The app drops the prompt within milliseconds of Done, but while the
         // keyboard animates away a slow CI simulator can take over a second to
@@ -233,7 +258,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testTinyDriveSizeClearsPromptOnDone() throws {
         let app = launchApp()
-        let field = app.textFields["driveSizeField"]
+        let field = sizeField(app)
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText(XCUIKeyboardKey.delete.rawValue + "0.0004")
@@ -275,7 +300,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testEmptyDriveSizeRestoredOnDone() throws {
         let app = launchApp()
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
@@ -289,7 +314,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeAcceptsDecimalCommaInSpanish() throws {
         let app = launchApp(language: "es", locale: "es_ES")
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
@@ -298,14 +323,14 @@ final class RaidCalculator2UITests: XCTestCase {
         XCTAssertEqual(sizeField.value as? String, "12,5")
     }
 
-    // MARK: Added languages (1.6.5): each launches with its own title; de and pt-BR also take a decimal comma.
+    // MARK: Added languages (1.6.5): each launches in its own language (the title is the level name, the same in all of them); de and pt-BR also take a decimal comma.
 
     @MainActor
     func testLaunchesInGerman() throws {
         let app = launchApp(language: "de", locale: "de_DE")
-        XCTAssertTrue(app.navigationBars["RAID-Rechner"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Anzahl Laufwerke"].waitForExistence(timeout: 5), app.debugDescription)
 
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
         sizeField.typeText(XCUIKeyboardKey.delete.rawValue + "2,5")
@@ -317,19 +342,19 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testLaunchesInTraditionalChinese() throws {
         let app = launchApp(language: "zh-Hant", locale: "zh_TW")
-        XCTAssertTrue(app.navigationBars["RAID 計算機"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["硬碟數量"].waitForExistence(timeout: 5), app.debugDescription)
     }
 
     @MainActor
     func testLaunchesInSimplifiedChinese() throws {
         let app = launchApp(language: "zh-Hans", locale: "zh_CN")
-        XCTAssertTrue(app.navigationBars["RAID 计算器"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["硬盘数量"].waitForExistence(timeout: 5), app.debugDescription)
     }
 
     @MainActor
     func testLaunchesInKorean() throws {
         let app = launchApp(language: "ko", locale: "ko_KR")
-        XCTAssertTrue(app.navigationBars["RAID 계산기"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["드라이브 수"].waitForExistence(timeout: 5), app.debugDescription)
     }
 
     /// 1.7.1: Russian, with the decimal comma.
@@ -338,7 +363,7 @@ final class RaidCalculator2UITests: XCTestCase {
         let app = launchApp(language: "ru", locale: "ru_RU")
         XCTAssertTrue(app.staticTexts["Количество дисков"].waitForExistence(timeout: 5), app.debugDescription)
 
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
         sizeField.typeText(XCUIKeyboardKey.delete.rawValue + "2,5")
@@ -350,9 +375,9 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testLaunchesInBrazilianPortuguese() throws {
         let app = launchApp(language: "pt-BR", locale: "pt_BR")
-        XCTAssertTrue(app.navigationBars["Calculadora RAID"].waitForExistence(timeout: 5), app.debugDescription)
+        XCTAssertTrue(app.staticTexts["Número de unidades"].waitForExistence(timeout: 5), app.debugDescription)
 
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
         sizeField.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.5)).tap()
         sizeField.typeText(XCUIKeyboardKey.delete.rawValue + "2,5")
@@ -366,7 +391,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeAcceptsDecimal() throws {
         let app = launchApp()
-        let sizeField = app.textFields["driveSizeField"]
+        let sizeField = sizeField(app)
         XCTAssertTrue(sizeField.waitForExistence(timeout: 5))
 
         sizeField.clearAndEnterText(text: "12.5")
@@ -399,12 +424,25 @@ final class RaidCalculator2UITests: XCTestCase {
         let app = launchApp()
         let infoButton = app.buttons["raidInfo"]
         XCTAssertTrue(infoButton.waitForExistence(timeout: 5))
+        if showsNotesOnPage(app) {
+            let title = app.staticTexts["infoTitle"]
+            XCTAssertEqual(title.label, "About RAID 5")
+            infoButton.tap()
+            XCTAssertTrue(title.waitForExistence(timeout: 5))
+            XCTAssertTrue(title.isHittable, "the info button brings the notes into view")
+            XCTAssertFalse(app.buttons["closeInfo"].exists)
+            return
+        }
         infoButton.tap()
 
-        XCTAssertTrue(app.navigationBars["RAID 5"].waitForExistence(timeout: 5))
+        // The calculator's own title is “RAID 5” too, so look for the sheet's Close button.
+        let close = app.buttons["closeInfo"]
+        XCTAssertTrue(close.waitForExistence(timeout: 5))
+        XCTAssertEqual(app.navigationBars.matching(identifier: "RAID 5").count, 2)
 
-        app.buttons["closeInfo"].tap()
-        XCTAssertTrue(app.navigationBars["RAID Calculator"].waitForExistence(timeout: 5))
+        close.tap()
+        XCTAssertTrue(close.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["RAID 5"].exists)
     }
 
     @MainActor
@@ -622,8 +660,15 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testRaid5InfoSheetHasNoEstimateSection() throws {
         let app = launchApp()
+        XCTAssertTrue(app.buttons["raidInfo"].waitForExistence(timeout: 5))
+        if showsNotesOnPage(app) {
+            // The notes are on the page already; RAID 5 has no “how it's calculated” block.
+            XCTAssertTrue(app.staticTexts["infoTitle"].exists)
+            XCTAssertFalse(app.staticTexts["howCalculated"].exists)
+            return
+        }
         app.buttons["raidInfo"].tap()
-        XCTAssertTrue(app.navigationBars["RAID 5"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["closeInfo"].waitForExistence(timeout: 5))
         for _ in 0..<5 {
             app.swipeUp()
         }
@@ -642,16 +687,34 @@ final class RaidCalculator2UITests: XCTestCase {
             // iPad landscape shows two lists, so only a single-column
             // landscape window (iPhone) swipes the list directly.
             let window = app.windows.firstMatch.frame
-            let singleList = window.width > window.height && !app.otherElements["twoColumnLayout"].exists && app.collectionViews.firstMatch.exists
+            let singleList = window.width > window.height && !app.descendants(matching: .any)["twoColumnLayout"].exists && app.collectionViews.firstMatch.exists
             let target = singleList ? app.collectionViews.firstMatch : app
             down ? target.swipeUp() : target.swipeDown()
         }
-        for _ in 0..<6 where !(element.exists && element.isHittable) {
-            scroll(down: scrollingDown)
+        // A drag, not a flick: a flick's momentum can carry a row past the
+        // screen, and the Form drops rows that are off it.
+        func drag(down: Bool) {
+            let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.65 : 0.35))
+            let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: down ? 0.35 : 0.65))
+            from.press(forDuration: 0.05, thenDragTo: to)
         }
-        // The floating tab bar covers the last rows, which still report hittable.
-        if element.exists, let bar = tabBarFrame(in: app), element.frame.intersects(bar) {
-            scroll(down: true)
+        let portraitList = app.windows.firstMatch.frame.width < app.windows.firstMatch.frame.height
+        for _ in 0..<10 where !(element.exists && element.isHittable) {
+            portraitList ? drag(down: scrollingDown) : scroll(down: scrollingDown)
+        }
+        // Scrolling back up can leave a row under the navigation bar, where a tap lands on the bar.
+        for _ in 0..<3 {
+            let top = app.navigationBars.firstMatch
+            guard portraitList, element.exists, top.exists, element.frame.minY < top.frame.maxY + 8 else { break }
+            drag(down: false)
+        }
+        // The floating tab bar, and the result bar pinned just above it, cover
+        // the last rows, which still report hittable.
+        for _ in 0..<3 {
+            // Only a bar along the bottom covers rows; iPad's sits at the top.
+            guard element.exists, let bar = tabBarFrame(in: app), bar.midY > app.windows.firstMatch.frame.midY,
+                  element.frame.maxY > bar.minY - 72 else { break }
+            portraitList ? drag(down: true) : scroll(down: true)
         }
         XCTAssertTrue(element.isHittable, "not revealed: \(element)")
     }
@@ -684,6 +747,8 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     private func nasCapacity(_ app: XCUIApplication) -> String {
         let summary = app.staticTexts.matching(identifier: "nasUsableCapacity").firstMatch
+        // The Form drops the answer's row once it has scrolled well off screen.
+        for _ in 0..<4 where !summary.exists { app.swipeDown() }
         return summary.label.components(separatedBy: ", ").dropFirst().first ?? summary.label
     }
 
@@ -713,11 +778,12 @@ final class RaidCalculator2UITests: XCTestCase {
         let usable = app.staticTexts.matching(identifier: "nasUsableCapacity").firstMatch
         XCTAssertTrue(usable.waitForExistence(timeout: 5))
         XCTAssertEqual(nasCapacity(app), tb(16))
-        XCTAssertTrue(app.navigationBars["NAS Calculator"].exists)
+        XCTAssertTrue(app.navigationBars["Synology"].exists)
 
         // The picker sits above every section that comes and goes, so it
         // stays put (and on screen) as the system changes.
         for (name, expected) in [("Unraid", tb(16)), ("ZFS", tb(12)), ("Btrfs RAID1", tb(12)), ("Synology", tb(16))] {
+            reveal(app.buttons["nasSystem"], in: app)
             app.buttons["nasSystem"].tap()
             app.buttons[name].tap()
             XCTAssertTrue(usable.waitForExistence(timeout: 2))
@@ -730,6 +796,8 @@ final class RaidCalculator2UITests: XCTestCase {
     func testNASSettingsPerSystem() throws {
         let app = launchNAS(system: "unraid")
         XCTAssertTrue(app.buttons["nasInfo"].waitForExistence(timeout: 5))
+        // The count sits inside its stepper, so it never reports hittable: bring its section up instead.
+        reveal(app.buttons["nasSystem"], in: app)
         XCTAssertTrue(app.staticTexts["parityCount"].exists)
         XCTAssertFalse(app.buttons["zfsLevel"].exists)
         reveal(app.staticTexts["parityPromotionNote"], in: app)
@@ -768,6 +836,7 @@ final class RaidCalculator2UITests: XCTestCase {
         fix.tap()
 
         XCTAssertTrue(app.staticTexts["nasHint"].waitForNonExistence(timeout: 5))
+        reveal(app.buttons["nasSystem"], in: app)
         XCTAssertEqual(app.staticTexts["parityCount"].label.components(separatedBy: ", ").last, "2")
     }
 
@@ -786,10 +855,13 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testRaidZInfoSheetKeepsTrademarkLine() throws {
         let app = launchApp(level: "Z2", drives: 6)
+        let onPage = showsNotesOnPage(app)
         app.buttons["raidInfo"].tap()
         let footnote = app.descendants(matching: .any).matching(identifier: "infoFootnote").firstMatch
         reveal(footnote, in: app)
         XCTAssertTrue(footnote.label.contains("Oracle"), footnote.label)
+        // On the page the ratings stay with the results, away from the notes.
+        if onPage { return }
         let ratingsNote = app.staticTexts.containing(NSPredicate(format: "label BEGINSWITH %@", "Ratings compare")).firstMatch
         XCTAssertTrue(ratingsNote.exists)
         XCTAssertLessThan(footnote.frame.minY - ratingsNote.frame.maxY, 24, "no empty section between them")
@@ -800,6 +872,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testCompareSystemsSwitchesSystem() throws {
         let app = launchNAS()
+        try XCTSkipIf(showsNotesOnPage(app), "two columns compare systems on the page, with no sheet")
         let compare = app.buttons["compareSystems"]
         XCTAssertTrue(compare.waitForExistence(timeout: 5))
         // Save [4, 4, 8, 8] in SHR first, so the switch is compared with it.
@@ -810,7 +883,7 @@ final class RaidCalculator2UITests: XCTestCase {
         compare.tap()
         let zfs = app.buttons["compare_zfs"]
         XCTAssertTrue(zfs.waitForExistence(timeout: 3))
-        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'compare_'")).count, 5)
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'compare_'")).count,6)
         zfs.tap()
         let gone = expectation(for: NSPredicate(format: "exists == false"), evaluatedWith: zfs)
         wait(for: [gone], timeout: 3)
@@ -830,6 +903,7 @@ final class RaidCalculator2UITests: XCTestCase {
     func testFreshInstallAsksToSaveFirst() throws {
         let app = launchNAS()
         XCTAssertTrue(app.staticTexts.matching(identifier: "nasUsableCapacity").firstMatch.waitForExistence(timeout: 5))
+        reveal(app.buttons["nasSystem"], in: app)
         app.buttons["nasSystem"].tap()
         app.buttons["Btrfs RAID1"].tap()
         let save = app.buttons["saveAsCurrent"]
@@ -878,14 +952,25 @@ final class RaidCalculator2UITests: XCTestCase {
         XCTAssertEqual(nasCapacity(app), tb(16))
     }
 
-    /// A stored value from 1.5 ("synology") opens the RAID tab. (Review Focus 5)
+    /// A stored value from 1.5 ("synology") opens the first tab, NAS. (Review Focus 5)
     @MainActor
-    func testUnknownStoredTabOpensRaidTab() throws {
+    func testUnknownStoredTabOpensNASTab() throws {
         let app = XCUIApplication()
         app.launchArguments += ["-selectedTab", "synology", "-AppleLanguages", "(en)"]
         app.launch()
-        XCTAssertTrue(app.segmentedControls.firstMatch.waitForExistence(timeout: 5))
-        XCTAssertTrue(tabButton("RAID", in: app).isSelected)
+        XCTAssertTrue(tabButton("NAS", in: app).waitForExistence(timeout: 5))
+        XCTAssertTrue(tabButton("NAS", in: app).isSelected)
+    }
+
+    /// NAS is the first tab and RAID the second, and a fresh install opens on NAS.
+    @MainActor
+    func testNASIsTheFirstTab() throws {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        app.launch()
+        let nas = tabButton("NAS", in: app), raid = tabButton("RAID", in: app)
+        XCTAssertTrue(nas.waitForExistence(timeout: 5))
+        XCTAssertLessThan(nas.frame.minX + nas.frame.minY, raid.frame.minX + raid.frame.minY)
     }
 
     /// FR-14: on a wide iPad the answer sits beside the inputs, so both are
@@ -911,7 +996,7 @@ final class RaidCalculator2UITests: XCTestCase {
         let app = launchApp()
         XCTAssertTrue(app.staticTexts.matching(identifier: "usableCapacity").firstMatch.waitForExistence(timeout: 5))
         XCTAssertGreaterThan(app.windows.firstMatch.frame.width, app.windows.firstMatch.frame.height, "the app should be in landscape")
-        reveal(app.textFields["driveSizeField"], in: app)
+        reveal(sizeField(app), in: app)
     }
 
     @MainActor
@@ -938,11 +1023,13 @@ final class RaidCalculator2UITests: XCTestCase {
         func column(_ bay: Int) -> XCUIElement {
             app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Bay \(bay), ")).firstMatch
         }
-        for bay in [1, 15, 16, 30] {
+        for bay in [1, 10, 11, 30] {
             XCTAssertTrue(column(bay).exists, "bay \(bay)")
             XCTAssertTrue(column(bay).isHittable, "bay \(bay) should be on screen without scrolling")
         }
-        XCTAssertGreaterThan(column(16).frame.minY, column(15).frame.maxY, "bay 16 should start a second row")
+        // The results column fits 14 bays of the minimum width, so 30 balance into three rows of ten.
+        XCTAssertGreaterThan(column(11).frame.minY, column(10).frame.maxY, "bay 11 should start a second row")
+        XCTAssertGreaterThanOrEqual(column(1).frame.width, 38, "bays keep a legible width")
     }
 
     /// FR-13 on iPad: columns beside the results, no sheet.
@@ -1008,13 +1095,17 @@ final class RaidCalculator2UITests: XCTestCase {
             XCTAssertFalse(app.buttons["bay13"].exists, route)
         }
 
+        // Thirty bays push the comparison below the fold of the one page.
+        reveal(app.buttons["compare_synology"], in: app)
         app.buttons["compare_synology"].tap()
         assertTwelveBays("comparison columns")
 
+        reveal(app.buttons["compare_unraid"], in: app, scrollingDown: false)
         app.buttons["compare_unraid"].tap()
         show(app.buttons["bay13"], up: true)
         XCTAssertTrue(app.buttons["bay13"].waitForExistence(timeout: 2), "Unraid keeps all 30 bays")
         show(app.buttons["nasSystem"], up: false)
+        reveal(app.buttons["nasSystem"], in: app)
         app.buttons["nasSystem"].tap()
         app.buttons["Synology"].tap()
         assertTwelveBays("system picker")
@@ -1024,7 +1115,7 @@ final class RaidCalculator2UITests: XCTestCase {
     @MainActor
     func testDriveSizeAtAccessibilitySize() throws {
         let app = launchApp(contentSize: "UICTContentSizeCategoryAccessibilityXXXL")
-        let field = app.textFields["driveSizeField"]
+        let field = sizeField(app)
         reveal(field, in: app)
         let label = app.staticTexts["Drive Size"]
         XCTAssertTrue(label.exists)

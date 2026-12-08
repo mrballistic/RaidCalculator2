@@ -34,12 +34,15 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The whole history: the build number is the commit count.
+          fetch-depth: 0
 
       - name: Version and build number
         run: |
-          # Build numbers only need to increase within one marketing version, and
-          # every hand-uploaded build so far was build 1, so the run number is enough.
-          echo "BUILD_NUMBER=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          # The commit count, as scripts/ios-testflight.sh uses for local uploads,
+          # so the two never collide and the number names a commit.
+          echo "BUILD_NUMBER=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
           # A tag sets the marketing version (v1.4.0 -> 1.4.0); a manual run keeps the project's.
           if [ "$GITHUB_REF_TYPE" = "tag" ]; then
             version="${GITHUB_REF_NAME#v}"

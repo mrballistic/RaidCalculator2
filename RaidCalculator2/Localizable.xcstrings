@@ -1,6 +1,77 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "about_app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über diese App"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About this app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de esta app"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de l’app"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni sull’app"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このアプリについて"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이 앱 정보"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre este app"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О приложении"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于此 App"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於此 App"
+          }
+        }
+      }
+    },
     "about_level" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -49,7 +120,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o %@"
+            "value" : "Sobre %@"
           }
         },
         "ru" : {
@@ -114,7 +185,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오류가 아니라 조언입니다."
+            "value" : "오류가 아닌 도움말입니다."
           }
         },
         "pt-BR" : {
@@ -445,19 +516,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bahía %d, Vacía"
+            "value" : "Bahía %d, vacía"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baie %d, Vide"
+            "value" : "Baie %d, vide"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alloggiamento %d, Vuoto"
+            "value" : "Alloggiamento %d, vuoto"
           }
         },
         "ja" : {
@@ -587,19 +658,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaños en TB"
+            "value" : "Capacidades en TB"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tailles en TB"
+            "value" : "Capacités en To"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensioni in TB"
+            "value" : "Capacità in TB"
           }
         },
         "ja" : {
@@ -611,7 +682,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "크기(TB 단위)"
+            "value" : "용량(TB)"
           }
         },
         "pt-BR" : {
@@ -1510,19 +1581,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia la pestaña NAS a este sistema."
+            "value" : "Muestra este sistema en la pestaña NAS."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fait passer l’onglet NAS à ce système."
+            "value" : "Affiche ce système dans l’onglet NAS."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passa la scheda NAS a questo sistema."
+            "value" : "Mostra questo sistema nella scheda NAS."
           }
         },
         "ja" : {
@@ -1794,7 +1865,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contras"
+            "value" : "Inconvenientes"
           }
         },
         "fr" : {
@@ -1936,19 +2007,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaño personalizado…"
+            "value" : "Capacidad personalizada…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille personnalisée…"
+            "value" : "Capacité personnalisée…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensione personalizzata…"
+            "value" : "Capacità personalizzata…"
           }
         },
         "ja" : {
@@ -2149,19 +2220,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuración de Unidades"
+            "value" : "Configuración de discos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuration des Disques"
+            "value" : "Configuration des disques"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configurazione Dischi"
+            "value" : "Configurazione dei dischi"
           }
         },
         "ja" : {
@@ -2220,19 +2291,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fallos de Unidad Tolerados"
+            "value" : "Fallos de disco tolerados"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pannes de Disques Tolérées"
+            "value" : "Pannes de disque tolérées"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guasti Dischi Tollerati"
+            "value" : "Guasti dei dischi tollerati"
           }
         },
         "ja" : {
@@ -2291,37 +2362,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaño de Unidad"
+            "value" : "Capacidad del disco"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille du Disque"
+            "value" : "Capacité du disque"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensione Disco"
+            "value" : "Capacità del disco"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドライブサイズ"
+            "value" : "ドライブ容量"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "드라이브 크기"
+            "value" : "드라이브 용량"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamanho da unidade"
+            "value" : "Capacidade do disco"
           }
         },
         "ru" : {
@@ -2362,19 +2433,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduce un tamaño de unidad mayor que cero."
+            "value" : "Introduce una capacidad de disco mayor que cero."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisissez une taille de disque supérieure à zéro."
+            "value" : "Saisissez une capacité de disque supérieure à zéro."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci una dimensione del disco maggiore di zero."
+            "value" : "Inserisci una capacità del disco maggiore di zero."
           }
         },
         "ja" : {
@@ -2859,19 +2930,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduce un tamaño de unidad."
+            "value" : "Introduce la capacidad del disco."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisissez une taille de disque."
+            "value" : "Saisissez la capacité du disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci la dimensione del disco."
+            "value" : "Inserisci la capacità del disco."
           }
         },
         "ja" : {
@@ -3149,7 +3220,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$d, jusqu’à %2$d (dépend de quels disques tombent en panne)"
+            "value" : "%1$d, jusqu’à %2$d selon les disques touchés"
           }
         },
         "it" : {
@@ -4776,19 +4847,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Número de Unidades"
+            "value" : "Número de discos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre de Disques"
+            "value" : "Nombre de disques"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Numero di Dischi"
+            "value" : "Numero di dischi"
           }
         },
         "ja" : {
@@ -4847,7 +4918,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descripción General"
+            "value" : "Descripción general"
           }
         },
         "fr" : {
@@ -5131,19 +5202,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calificaciones de Rendimiento"
+            "value" : "Valoraciones de rendimiento"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Évaluations de Performance"
+            "value" : "Évaluation des performances"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valutazioni Prestazioni"
+            "value" : "Valutazioni delle prestazioni"
           }
         },
         "ja" : {
@@ -5202,7 +5273,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pros"
+            "value" : "Ventajas"
           }
         },
         "fr" : {
@@ -5273,19 +5344,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pros y Contras"
+            "value" : "Ventajas e inconvenientes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avantages et Inconvénients"
+            "value" : "Avantages et inconvénients"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro e Contro"
+            "value" : "Pro e contro"
           }
         },
         "ja" : {
@@ -5322,6 +5393,1355 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "優缺點"
+          }
+        }
+      }
+    },
+    "qnap_calculation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Laufwerk zählt nur mit der Größe des kleinsten eingebauten Laufwerks; der Rest jedes größeren Laufwerks wird als ungenutzt angezeigt. Der nutzbare Speicher ist diese Größe mal die Anzahl der Laufwerke, die nach Abzug der Redundanz bleiben: eines bei RAID 1, die Hälfte bei RAID 10, alle bis auf eines bei RAID 5, alle bis auf zwei bei RAID 6 und in jeder Untergruppe alle bis auf eines oder zwei bei RAID 50 und RAID 60. Das ist nur die RAID-Rechnung. QNAP reserviert außerdem Speicher, den der Rechner nicht abzieht (Systemspeicher auf jedem Laufwerk, einen Anteil jedes Speicherpools und Platz für Snapshots, wenn du sie aktivierst), daher zeigt das NAS weniger an. Die Tools von QNAP geben zudem binäre Einheiten an, die als TB beschriftet sind und niedriger ausfallen als der dezimale Wert hier; die Zeile unter dem Ergebnis nennt den binären Wert. QNAP verteilt die Parität über die Laufwerke; zur besseren Lesbarkeit ist sie auf den letzten Laufwerken jeder Gruppe dargestellt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every drive counts as the size of the smallest drive installed; the rest of each larger drive is shown as unused. Usable space is that size times the drives left after redundancy: one for RAID 1, half for RAID 10, all but one for RAID 5, all but two for RAID 6, and all but one or two in each subgroup for RAID 50 and RAID 60. This is the RAID arithmetic only. QNAP also reserves space the calculator doesn’t subtract (system space on every drive, a share of each storage pool, and snapshot space if you turn it on), so the NAS will show less. QNAP’s own tools also report binary units labelled TB, lower than the decimal figure here; the line under the result gives the binary figure. QNAP spreads parity across the drives; it’s drawn on the last drives of each group to keep the picture readable."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada unidad cuenta como si tuviera el tamaño de la unidad más pequeña instalada; el resto de cada unidad más grande se muestra sin usar. El espacio utilizable es ese tamaño multiplicado por las unidades que quedan tras la redundancia: una en RAID 1, la mitad en RAID 10, todas menos una en RAID 5, todas menos dos en RAID 6, y todas menos una o dos de cada subgrupo en RAID 50 y RAID 60. Esto es solo la aritmética del RAID. QNAP también reserva espacio que la calculadora no resta (espacio del sistema en cada unidad, una parte de cada pool de almacenamiento y espacio para instantáneas si las activas), así que el NAS mostrará menos. Además, las herramientas de QNAP muestran unidades binarias etiquetadas como TB, menores que la cifra decimal de aquí; la línea bajo el resultado da la cifra binaria. QNAP distribuye la paridad entre las unidades; aquí se dibuja en las últimas unidades de cada grupo para que el gráfico sea fácil de leer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque disque compte pour la taille du plus petit disque installé ; le reste de chaque disque plus grand est indiqué comme inutilisé. L’espace utilisable correspond à cette taille multipliée par le nombre de disques restants une fois la redondance déduite : un pour le RAID 1, la moitié pour le RAID 10, tous sauf un pour le RAID 5, tous sauf deux pour le RAID 6, et tous sauf un ou deux dans chaque sous-groupe pour les RAID 50 et RAID 60. Il s’agit uniquement du calcul RAID. QNAP réserve aussi de l’espace que le calculateur ne déduit pas (espace système sur chaque disque, une part de chaque pool de stockage et espace pour les instantanés si vous les activez) : le NAS affichera donc moins. Les outils de QNAP affichent en outre des unités binaires libellées TB, inférieures au chiffre décimal indiqué ici ; la ligne sous le résultat donne le chiffre binaire. QNAP répartit la parité sur les disques ; elle est représentée sur les derniers disques de chaque groupe pour que le schéma reste lisible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni disco conta come se avesse la dimensione del disco più piccolo installato; il resto di ogni disco più grande è indicato come inutilizzato. Lo spazio utilizzabile è quella dimensione moltiplicata per i dischi che restano tolta la ridondanza: uno per RAID 1, metà per RAID 10, tutti tranne uno per RAID 5, tutti tranne due per RAID 6, e tutti tranne uno o due in ogni sottogruppo per RAID 50 e RAID 60. Questa è solo l’aritmetica del RAID. QNAP riserva inoltre spazio che il calcolatore non sottrae (spazio di sistema su ogni disco, una quota di ogni pool di archiviazione e spazio per gli snapshot se li attivi), quindi il NAS mostrerà meno. Gli strumenti di QNAP riportano inoltre unità binarie etichettate come TB, inferiori al valore decimale indicato qui; la riga sotto il risultato riporta il valore binario. QNAP distribuisce la parità tra i dischi; qui è disegnata sugli ultimi dischi di ogni gruppo per mantenere leggibile lo schema."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのドライブは、搭載されている最も小さいドライブの容量として扱われ、大きいドライブの残りは未使用として表示されます。使用可能容量は、その容量に、冗長分を除いて残るドライブ数を掛けた値です。残るドライブ数は、RAID 1では1台、RAID 10では半数、RAID 5では1台を除く全数、RAID 6では2台を除く全数、RAID 50とRAID 60では各サブグループで1台または2台を除く全数です。これはRAIDの計算だけの値です。QNAPはこのほかにも、計算機が差し引かない領域（各ドライブのシステム領域、各ストレージプールの一部、有効にした場合のスナップショット領域）を確保するため、NASに表示される容量はこれより少なくなります。また、QNAPのツールはTBと表記した2進単位で表示するため、ここでの10進の値より小さくなります。結果の下の行に2進の値を示しています。QNAPはパリティをドライブ全体に分散しますが、図を見やすくするため、各グループの最後のドライブ上に描いています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 드라이브는 설치된 가장 작은 드라이브의 크기로 계산되며, 더 큰 드라이브의 나머지는 미사용으로 표시됩니다. 사용 가능한 공간은 그 크기에 중복성을 제외하고 남는 드라이브 수를 곱한 값입니다. 남는 드라이브는 RAID 1은 1개, RAID 10은 절반, RAID 5는 1개를 뺀 전부, RAID 6은 2개를 뺀 전부, RAID 50과 RAID 60은 하위 그룹마다 1개 또는 2개를 뺀 전부입니다. 이 값은 RAID 계산만 반영한 것입니다. QNAP은 계산기가 빼지 않는 공간(각 드라이브의 시스템 공간, 각 스토리지 풀의 일부, 스냅샷을 켠 경우 스냅샷 공간)도 예약하므로 NAS에는 더 적게 표시됩니다. 또한 QNAP의 도구는 TB로 표기한 이진 단위로 표시하므로 여기의 십진 수치보다 낮습니다. 결과 아래 줄에 이진 수치가 표시됩니다. QNAP은 패리티를 드라이브 전체에 분산하지만, 이 앱에서는 그림을 읽기 쉽도록 각 그룹의 마지막 드라이브에 표시합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada unidade conta como se tivesse o tamanho da menor unidade instalada; o restante de cada unidade maior aparece como sem uso. O espaço utilizável é esse tamanho vezes as unidades que sobram depois da redundância: uma no RAID 1, metade no RAID 10, todas menos uma no RAID 5, todas menos duas no RAID 6 e todas menos uma ou duas em cada subgrupo no RAID 50 e no RAID 60. Esta é apenas a aritmética do RAID. A QNAP também reserva espaço que a calculadora não subtrai (espaço de sistema em cada unidade, uma parte de cada pool de armazenamento e espaço para snapshots, se você ativá-los), então o NAS vai mostrar menos. As ferramentas da QNAP também informam unidades binárias rotuladas como TB, menores que o valor decimal mostrado aqui; a linha abaixo do resultado traz o valor binário. A QNAP distribui a paridade entre as unidades; aqui ela é desenhada nas últimas unidades de cada grupo para manter o gráfico legível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый диск считается равным самому маленькому из установленных; остаток каждого более ёмкого диска показан как неиспользуемый. Полезная ёмкость равна этой ёмкости, умноженной на число дисков, остающихся за вычетом избыточности: один для RAID 1, половина для RAID 10, все, кроме одного, для RAID 5, все, кроме двух, для RAID 6 и все, кроме одного или двух в каждой подгруппе, для RAID 50 и RAID 60. Это только арифметика RAID. QNAP также резервирует место, которое калькулятор не вычитает (системное место на каждом диске, долю каждого пула хранения и место под снимки, если они включены), поэтому NAS покажет меньше. Кроме того, инструменты QNAP показывают двоичные единицы с обозначением TB, меньше десятичного значения здесь; строка под результатом показывает двоичное значение. QNAP распределяет чётность по дискам; для наглядности она изображена на последних дисках каждой группы."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每块硬盘都按已安装的最小硬盘的容量计算，较大硬盘的其余部分显示为未使用。可用空间等于该容量乘以扣除冗余后剩余的硬盘数：RAID 1 为一块，RAID 10 为一半，RAID 5 为总数减一，RAID 6 为总数减二，RAID 50 和 RAID 60 为每个子组减一或减二。以上仅为 RAID 本身的计算。QNAP 还会预留计算器未扣除的空间（每块硬盘上的系统空间、每个存储池的一部分，以及启用快照时的快照空间），因此 NAS 显示的容量会更少。此外，QNAP 自带的工具以标为 TB 的二进制单位显示，比这里的十进制数值更低；结果下方的一行给出了二进制数值。QNAP 将校验分布在各硬盘上；为使图示清晰，图中把校验画在每组的最后几块硬盘上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每顆硬碟都視為已安裝的最小硬碟的容量，較大硬碟的其餘部分顯示為未使用。可用空間等於該容量乘以扣除備援後剩餘的硬碟數：RAID 1 為一顆，RAID 10 為一半，RAID 5 為總數減一，RAID 6 為總數減二，RAID 50 和 RAID 60 為每個子群組減一或減二。以上僅為 RAID 本身的計算。QNAP 還會保留計算機未扣除的空間（每顆硬碟上的系統空間、每個儲存池的一部分，以及啟用快照時的快照空間），因此 NAS 顯示的容量會更少。此外，QNAP 自家的工具以標示為 TB 的二進位單位顯示，比這裡的十進位數字更低；結果下方的一行會列出二進位數字。QNAP 會將同位元分散到各硬碟；為了讓圖示易於閱讀，圖中將其畫在每個群組的最後幾顆硬碟上。"
+          }
+        }
+      }
+    },
+    "qnap_cons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP hat kein hybrides RAID wie SHR von Synology. In einer RAID-Gruppe zählt jedes Laufwerk nur mit der Größe des kleinsten, und der Rest jedes größeren Laufwerks bleibt ungenutzt. Für gemischte Größen empfiehlt QNAP selbst eine eigene RAID-Gruppe je Laufwerksgröße, zusammengefasst in einem Speicherpool.\nGrößere Laufwerke bringen erst dann mehr Platz, wenn das kleinste Laufwerk der Gruppe ersetzt wurde\nRAID 1 nimmt genau zwei Laufwerke auf, RAID 5, 6 und 10 höchstens 16"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP has no hybrid RAID like Synology’s SHR. In one RAID group every drive counts as the size of the smallest, and the rest of each larger drive goes unused. QNAP’s own advice for mixed sizes is a separate RAID group for each drive size, combined in a storage pool.\nLarger drives add no space until the smallest drive in the group is replaced\nRAID 1 takes exactly two drives, and RAID 5, 6 and 10 at most 16"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP no tiene un RAID híbrido como el SHR de Synology. En un grupo RAID cada unidad cuenta como si tuviera el tamaño de la más pequeña, y el resto de cada unidad más grande queda sin usar. Para tamaños distintos, la propia QNAP aconseja un grupo RAID aparte para cada tamaño de unidad, combinados en un pool de almacenamiento.\nLas unidades más grandes no aportan espacio hasta que se sustituye la unidad más pequeña del grupo\nRAID 1 admite exactamente dos unidades, y RAID 5, 6 y 10 un máximo de 16"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP ne propose pas de RAID hybride comme le SHR de Synology. Dans un groupe RAID, chaque disque compte pour la taille du plus petit, et le reste de chaque disque plus grand demeure inutilisé. Pour des tailles différentes, QNAP conseille de créer un groupe RAID distinct par taille de disque, puis de les réunir dans un pool de stockage.\nLes disques plus grands n’apportent aucun espace tant que le plus petit disque du groupe n’est pas remplacé\nLe RAID 1 accepte exactement deux disques, et les RAID 5, 6 et 10, 16 au maximum"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP non ha un RAID ibrido come l’SHR di Synology. In un gruppo RAID ogni disco conta come se avesse la dimensione del più piccolo, e il resto di ogni disco più grande rimane inutilizzato. Per dimensioni diverse, QNAP stessa consiglia un gruppo RAID separato per ogni dimensione di disco, riuniti in un pool di archiviazione.\nI dischi più grandi non aggiungono spazio finché non viene sostituito il disco più piccolo del gruppo\nRAID 1 accetta esattamente due dischi, e RAID 5, 6 e 10 al massimo 16"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAPにはSynologyのSHRのようなハイブリッドRAIDがありません。1つのRAIDグループでは、すべてのドライブが最も小さいドライブの容量として扱われ、大きいドライブの残りは未使用になります。容量が混在する場合、QNAPはドライブ容量ごとに別のRAIDグループを作り、1つのストレージプールにまとめることを推奨しています。\nグループ内の最も小さいドライブを交換するまで、大きいドライブを入れても容量は増えない\nRAID 1はちょうど2台、RAID 5、6、10は最大16台まで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP에는 Synology의 SHR 같은 하이브리드 RAID가 없습니다. 하나의 RAID 그룹에서는 모든 드라이브가 가장 작은 드라이브의 크기로 계산되며, 더 큰 드라이브의 나머지 공간은 사용되지 않습니다. 크기가 다른 드라이브를 섞을 때 QNAP은 드라이브 크기별로 RAID 그룹을 따로 만들어 하나의 스토리지 풀로 묶을 것을 권장합니다.\n그룹에서 가장 작은 드라이브를 교체하기 전에는 더 큰 드라이브를 넣어도 공간이 늘지 않음\nRAID 1은 드라이브가 정확히 2개, RAID 5, 6, 10은 최대 16개"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A QNAP não tem um RAID híbrido como o SHR da Synology. Em um grupo RAID, cada unidade conta como se tivesse o tamanho da menor, e o restante de cada unidade maior fica sem uso. Para tamanhos diferentes, a própria QNAP recomenda um grupo RAID separado para cada tamanho de unidade, combinados em um pool de armazenamento.\nUnidades maiores não acrescentam espaço até que a menor unidade do grupo seja substituída\nO RAID 1 aceita exatamente duas unidades, e os RAID 5, 6 e 10, no máximo 16"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У QNAP нет гибридного RAID наподобие SHR от Synology. В одной группе RAID каждый диск считается равным самому маленькому, а остаток каждого более ёмкого диска не используется. Для дисков разной ёмкости сама QNAP советует создавать отдельную группу RAID для каждой ёмкости и объединять их в пул хранения.\nБолее ёмкие диски не добавляют места, пока не заменён самый маленький диск в группе\nВ RAID 1 ровно два диска, а в RAID 5, 6 и 10 не более 16"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP 没有类似 Synology SHR 的混合 RAID。在一个 RAID 组中，每块硬盘都按最小硬盘的容量计算，较大硬盘的其余部分不会被使用。对于容量不一的硬盘，QNAP 官方建议为每种硬盘容量单独建立一个 RAID 组，再组合到一个存储池中。\n在更换组内最小的硬盘之前，更大的硬盘不会增加空间\nRAID 1 只能使用两块硬盘，RAID 5、6 和 10 最多 16 块"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP 沒有類似 Synology SHR 的混合式 RAID。在一個 RAID 群組中，每顆硬碟都視為最小硬碟的容量，較大硬碟的其餘部分不會被使用。對於容量不一的硬碟，QNAP 官方建議為每種硬碟容量各建立一個 RAID 群組，再組合到一個儲存池中。\n在更換群組中最小的硬碟之前，更大的硬碟不會增加空間\nRAID 1 只能使用兩顆硬碟，RAID 5、6 和 10 最多 16 顆"
+          }
+        }
+      }
+    },
+    "qnap_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS ist eines der beiden NAS-Betriebssysteme von QNAP; das andere ist QuTS hero. Es bildet klassische RAID-Gruppen und fasst sie zu Speicherpools zusammen. Dieser Rechner bildet eine RAID-Gruppe aus den Laufwerken in diesen Schächten ab: RAID 1, 5, 6, 10, 50 oder 60."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS is one of QNAP’s two NAS operating systems; the other is QuTS hero. It builds classic RAID groups and combines them into storage pools. This calculator models one RAID group built from the drives in these bays: RAID 1, 5, 6, 10, 50 or 60."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS es uno de los dos sistemas operativos para NAS de QNAP; el otro es QuTS hero. Crea grupos RAID clásicos y los combina en pools de almacenamiento. Esta calculadora modela un grupo RAID formado por las unidades de estas bahías: RAID 1, 5, 6, 10, 50 o 60."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS est l’un des deux systèmes d’exploitation NAS de QNAP ; l’autre est QuTS hero. Il crée des groupes RAID classiques et les réunit en pools de stockage. Ce calculateur modélise un seul groupe RAID constitué des disques de ces baies : RAID 1, 5, 6, 10, 50 ou 60."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS è uno dei due sistemi operativi per NAS di QNAP; l’altro è QuTS hero. Crea gruppi RAID classici e li combina in pool di archiviazione. Questo calcolatore modella un gruppo RAID formato dai dischi in questi alloggiamenti: RAID 1, 5, 6, 10, 50 o 60."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTSはQNAPの2つのNAS用オペレーティングシステムの1つで、もう1つはQuTS heroです。従来のRAIDグループを構成し、それらをストレージプールにまとめます。この計算機は、これらのベイのドライブで構成した1つのRAIDグループ（RAID 1、5、6、10、50、60のいずれか）をモデル化します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS는 QNAP의 두 가지 NAS 운영 체제 중 하나이며, 다른 하나는 QuTS hero입니다. 기존 RAID 그룹을 구성하고 이를 스토리지 풀로 묶습니다. 이 계산기는 이 베이들의 드라이브로 구성한 RAID 그룹 하나(RAID 1, 5, 6, 10, 50 또는 60)를 모델링합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O QTS é um dos dois sistemas operacionais para NAS da QNAP; o outro é o QuTS hero. Ele monta grupos RAID clássicos e os combina em pools de armazenamento. Esta calculadora modela um grupo RAID formado pelas unidades destas baias: RAID 1, 5, 6, 10, 50 ou 60."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS является одной из двух операционных систем QNAP для NAS; вторая называется QuTS hero. Она создаёт классические группы RAID и объединяет их в пулы хранения. Калькулятор моделирует одну группу RAID из дисков в этих отсеках: RAID 1, 5, 6, 10, 50 или 60."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS 是 QNAP 的两款 NAS 操作系统之一，另一款是 QuTS hero。它构建传统 RAID 组，并将其组合成存储池。本计算器模拟由这些盘位中的硬盘组成的一个 RAID 组：RAID 1、5、6、10、50 或 60。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QTS 是 QNAP 的兩款 NAS 作業系統之一，另一款是 QuTS hero。它會建立傳統 RAID 群組，並將其組合成儲存池。本計算機模擬由這些硬碟槽中的硬碟組成的一個 RAID 群組：RAID 1、5、6、10、50 或 60。"
+          }
+        }
+      }
+    },
+    "qnap_exact_drives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nimmt genau %2$d Laufwerke auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ takes exactly %2$d drives."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ admite exactamente %2$d unidades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ accepte exactement %2$d disques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ accetta esattamente %2$d dischi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@にはちょうど%2$d台のドライブが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@에는 드라이브가 정확히 %2$d개 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %1$@ aceita exatamente %2$d unidades."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Число дисков для %1$@ должно быть ровно %2$d."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 只能使用 %2$d 块硬盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 只能使用 %2$d 顆硬碟。"
+          }
+        }
+      }
+    },
+    "qnap_group_too_wide" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jede Gruppe in %1$@ nimmt höchstens %2$d Laufwerke auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each %1$@ group takes at most %2$d drives."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada grupo %1$@ admite como máximo %2$d unidades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque groupe %1$@ accepte au maximum %2$d disques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni gruppo %1$@ accetta al massimo %2$d dischi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@の各グループは最大%2$d台のドライブまでです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "각 %1$@ 그룹에는 드라이브를 최대 %2$d개까지 넣을 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada grupo %1$@ aceita no máximo %2$d unidades."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максимум дисков в каждой группе %1$@: %2$d."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 的每个组最多使用 %2$d 块硬盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個 %1$@ 群組最多使用 %2$d 顆硬碟。"
+          }
+        }
+      }
+    },
+    "qnap_groups" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID-Gruppen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID Groups"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos RAID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groupes RAID"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppi RAID"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAIDグループ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 그룹"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grupos RAID"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Группы RAID"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 组数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 群組"
+          }
+        }
+      }
+    },
+    "qnap_hero_calculation" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jedes Laufwerk zählt nur mit der Größe des kleinsten eingebauten Laufwerks; der Rest jedes größeren Laufwerks wird als ungenutzt angezeigt. Der nutzbare Speicher ist diese Größe mal die Anzahl der Laufwerke, die nach Abzug der Redundanz bleiben: eines bei RAID 1 und Triple Mirror, die Hälfte bei RAID 10, alle bis auf eines bei RAID 5, alle bis auf zwei bei RAID 6, alle bis auf drei bei RAID-TP und in jeder Untergruppe alle bis auf eines oder zwei bei RAID 50 und RAID 60. Ein geschätzter RAID-Z-Overhead wird nicht abgezogen: QuTS hero basiert auf ZFS, aber QNAP dokumentiert nicht, wie seine RAID-Typen RAID-Z entsprechen, daher wird die Padding-Schätzung der ZFS-Seite hier nicht verwendet. Das ist nur die RAID-Rechnung. QNAP reserviert außerdem Speicher, den der Rechner nicht abzieht (Systemspeicher auf jedem Laufwerk, einen Anteil jedes Speicherpools und Platz für Snapshots, wenn du sie aktivierst), daher zeigt das NAS weniger an. Die Tools von QNAP geben zudem binäre Einheiten an, die als TB beschriftet sind und niedriger ausfallen als der dezimale Wert hier; die Zeile unter dem Ergebnis nennt den binären Wert. QNAP verteilt die Parität über die Laufwerke; zur besseren Lesbarkeit ist sie auf den letzten Laufwerken jeder Gruppe dargestellt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every drive counts as the size of the smallest drive installed; the rest of each larger drive is shown as unused. Usable space is that size times the drives left after redundancy: one for RAID 1 and Triple Mirror, half for RAID 10, all but one for RAID 5, all but two for RAID 6, all but three for RAID-TP, and all but one or two in each subgroup for RAID 50 and RAID 60. No RAID-Z overhead estimate is applied: QuTS hero is built on ZFS, but QNAP doesn’t document how its RAID types map to RAID-Z, so the ZFS page’s padding estimate isn’t used here. This is the RAID arithmetic only. QNAP also reserves space the calculator doesn’t subtract (system space on every drive, a share of each storage pool, and snapshot space if you turn it on), so the NAS will show less. QNAP’s own tools also report binary units labelled TB, lower than the decimal figure here; the line under the result gives the binary figure. QNAP spreads parity across the drives; it’s drawn on the last drives of each group to keep the picture readable."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada unidad cuenta como si tuviera el tamaño de la unidad más pequeña instalada; el resto de cada unidad más grande se muestra sin usar. El espacio utilizable es ese tamaño multiplicado por las unidades que quedan tras la redundancia: una en RAID 1 y Triple Mirror, la mitad en RAID 10, todas menos una en RAID 5, todas menos dos en RAID 6, todas menos tres en RAID-TP, y todas menos una o dos de cada subgrupo en RAID 50 y RAID 60. No se aplica ninguna estimación de sobrecarga de RAID-Z: QuTS hero se basa en ZFS, pero QNAP no documenta cómo se corresponden sus tipos de RAID con RAID-Z, así que aquí no se usa la estimación de relleno de la página de ZFS. Esto es solo la aritmética del RAID. QNAP también reserva espacio que la calculadora no resta (espacio del sistema en cada unidad, una parte de cada pool de almacenamiento y espacio para instantáneas si las activas), así que el NAS mostrará menos. Además, las herramientas de QNAP muestran unidades binarias etiquetadas como TB, menores que la cifra decimal de aquí; la línea bajo el resultado da la cifra binaria. QNAP distribuye la paridad entre las unidades; aquí se dibuja en las últimas unidades de cada grupo para que el gráfico sea fácil de leer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chaque disque compte pour la taille du plus petit disque installé ; le reste de chaque disque plus grand est indiqué comme inutilisé. L’espace utilisable correspond à cette taille multipliée par le nombre de disques restants une fois la redondance déduite : un pour le RAID 1 et le Triple Mirror, la moitié pour le RAID 10, tous sauf un pour le RAID 5, tous sauf deux pour le RAID 6, tous sauf trois pour le RAID-TP, et tous sauf un ou deux dans chaque sous-groupe pour les RAID 50 et RAID 60. Aucune estimation de la surcharge RAID-Z n’est appliquée : QuTS hero repose sur ZFS, mais QNAP ne documente pas la correspondance entre ses types de RAID et RAID-Z. L’estimation de remplissage de la page ZFS n’est donc pas utilisée ici. Il s’agit uniquement du calcul RAID. QNAP réserve aussi de l’espace que le calculateur ne déduit pas (espace système sur chaque disque, une part de chaque pool de stockage et espace pour les instantanés si vous les activez) : le NAS affichera donc moins. Les outils de QNAP affichent en outre des unités binaires libellées TB, inférieures au chiffre décimal indiqué ici ; la ligne sous le résultat donne le chiffre binaire. QNAP répartit la parité sur les disques ; elle est représentée sur les derniers disques de chaque groupe pour que le schéma reste lisible."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni disco conta come se avesse la dimensione del disco più piccolo installato; il resto di ogni disco più grande è indicato come inutilizzato. Lo spazio utilizzabile è quella dimensione moltiplicata per i dischi che restano tolta la ridondanza: uno per RAID 1 e Triple Mirror, metà per RAID 10, tutti tranne uno per RAID 5, tutti tranne due per RAID 6, tutti tranne tre per RAID-TP, e tutti tranne uno o due in ogni sottogruppo per RAID 50 e RAID 60. Non viene applicata alcuna stima dell’overhead di RAID-Z: QuTS hero si basa su ZFS, ma QNAP non documenta come i suoi tipi di RAID corrispondano a RAID-Z, quindi la stima del padding della pagina ZFS qui non viene usata. Questa è solo l’aritmetica del RAID. QNAP riserva inoltre spazio che il calcolatore non sottrae (spazio di sistema su ogni disco, una quota di ogni pool di archiviazione e spazio per gli snapshot se li attivi), quindi il NAS mostrerà meno. Gli strumenti di QNAP riportano inoltre unità binarie etichettate come TB, inferiori al valore decimale indicato qui; la riga sotto il risultato riporta il valore binario. QNAP distribuisce la parità tra i dischi; qui è disegnata sugli ultimi dischi di ogni gruppo per mantenere leggibile lo schema."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "すべてのドライブは、搭載されている最も小さいドライブの容量として扱われ、大きいドライブの残りは未使用として表示されます。使用可能容量は、その容量に、冗長分を除いて残るドライブ数を掛けた値です。残るドライブ数は、RAID 1とTriple Mirrorでは1台、RAID 10では半数、RAID 5では1台を除く全数、RAID 6では2台を除く全数、RAID-TPでは3台を除く全数、RAID 50とRAID 60では各サブグループで1台または2台を除く全数です。RAID-Zのオーバーヘッドの見積もりは適用していません。QuTS heroはZFSをベースにしていますが、QNAPは自社のRAIDタイプがRAID-Zにどう対応するかを公開していないため、ZFSページのパディングの見積もりはここでは使用しません。これはRAIDの計算だけの値です。QNAPはこのほかにも、計算機が差し引かない領域（各ドライブのシステム領域、各ストレージプールの一部、有効にした場合のスナップショット領域）を確保するため、NASに表示される容量はこれより少なくなります。また、QNAPのツールはTBと表記した2進単位で表示するため、ここでの10進の値より小さくなります。結果の下の行に2進の値を示しています。QNAPはパリティをドライブ全体に分散しますが、図を見やすくするため、各グループの最後のドライブ上に描いています。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "모든 드라이브는 설치된 가장 작은 드라이브의 크기로 계산되며, 더 큰 드라이브의 나머지는 미사용으로 표시됩니다. 사용 가능한 공간은 그 크기에 중복성을 제외하고 남는 드라이브 수를 곱한 값입니다. 남는 드라이브는 RAID 1과 Triple Mirror는 1개, RAID 10은 절반, RAID 5는 1개를 뺀 전부, RAID 6은 2개를 뺀 전부, RAID-TP는 3개를 뺀 전부, RAID 50과 RAID 60은 하위 그룹마다 1개 또는 2개를 뺀 전부입니다. RAID-Z 오버헤드 추정치는 적용하지 않습니다. QuTS hero는 ZFS를 기반으로 하지만 QNAP은 자사 RAID 유형이 RAID-Z에 어떻게 대응하는지 문서화하지 않으므로, ZFS 페이지의 패딩 추정치는 여기서 사용하지 않습니다. 이 값은 RAID 계산만 반영한 것입니다. QNAP은 계산기가 빼지 않는 공간(각 드라이브의 시스템 공간, 각 스토리지 풀의 일부, 스냅샷을 켠 경우 스냅샷 공간)도 예약하므로 NAS에는 더 적게 표시됩니다. 또한 QNAP의 도구는 TB로 표기한 이진 단위로 표시하므로 여기의 십진 수치보다 낮습니다. 결과 아래 줄에 이진 수치가 표시됩니다. QNAP은 패리티를 드라이브 전체에 분산하지만, 이 앱에서는 그림을 읽기 쉽도록 각 그룹의 마지막 드라이브에 표시합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cada unidade conta como se tivesse o tamanho da menor unidade instalada; o restante de cada unidade maior aparece como sem uso. O espaço utilizável é esse tamanho vezes as unidades que sobram depois da redundância: uma no RAID 1 e no Triple Mirror, metade no RAID 10, todas menos uma no RAID 5, todas menos duas no RAID 6, todas menos três no RAID-TP e todas menos uma ou duas em cada subgrupo no RAID 50 e no RAID 60. Nenhuma estimativa de sobrecarga do RAID-Z é aplicada: o QuTS hero é baseado em ZFS, mas a QNAP não documenta como seus tipos de RAID correspondem ao RAID-Z, então a estimativa de preenchimento da página de ZFS não é usada aqui. Esta é apenas a aritmética do RAID. A QNAP também reserva espaço que a calculadora não subtrai (espaço de sistema em cada unidade, uma parte de cada pool de armazenamento e espaço para snapshots, se você ativá-los), então o NAS vai mostrar menos. As ferramentas da QNAP também informam unidades binárias rotuladas como TB, menores que o valor decimal mostrado aqui; a linha abaixo do resultado traz o valor binário. A QNAP distribui a paridade entre as unidades; aqui ela é desenhada nas últimas unidades de cada grupo para manter o gráfico legível."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Каждый диск считается равным самому маленькому из установленных; остаток каждого более ёмкого диска показан как неиспользуемый. Полезная ёмкость равна этой ёмкости, умноженной на число дисков, остающихся за вычетом избыточности: один для RAID 1 и Triple Mirror, половина для RAID 10, все, кроме одного, для RAID 5, все, кроме двух, для RAID 6, все, кроме трёх, для RAID-TP и все, кроме одного или двух в каждой подгруппе, для RAID 50 и RAID 60. Оценка накладных расходов RAID-Z не применяется: QuTS hero построена на ZFS, но QNAP не описывает, как её типы RAID соотносятся с RAID-Z, поэтому оценка выравнивания (padding) со страницы ZFS здесь не используется. Это только арифметика RAID. QNAP также резервирует место, которое калькулятор не вычитает (системное место на каждом диске, долю каждого пула хранения и место под снимки, если они включены), поэтому NAS покажет меньше. Кроме того, инструменты QNAP показывают двоичные единицы с обозначением TB, меньше десятичного значения здесь; строка под результатом показывает двоичное значение. QNAP распределяет чётность по дискам; для наглядности она изображена на последних дисках каждой группы."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每块硬盘都按已安装的最小硬盘的容量计算，较大硬盘的其余部分显示为未使用。可用空间等于该容量乘以扣除冗余后剩余的硬盘数：RAID 1 和 Triple Mirror 为一块，RAID 10 为一半，RAID 5 为总数减一，RAID 6 为总数减二，RAID-TP 为总数减三，RAID 50 和 RAID 60 为每个子组减一或减二。此处不应用 RAID-Z 开销估算：QuTS hero 基于 ZFS 构建，但 QNAP 并未说明其 RAID 类型与 RAID-Z 的对应关系，因此这里不使用 ZFS 页面的填充估算。以上仅为 RAID 本身的计算。QNAP 还会预留计算器未扣除的空间（每块硬盘上的系统空间、每个存储池的一部分，以及启用快照时的快照空间），因此 NAS 显示的容量会更少。此外，QNAP 自带的工具以标为 TB 的二进制单位显示，比这里的十进制数值更低；结果下方的一行给出了二进制数值。QNAP 将校验分布在各硬盘上；为使图示清晰，图中把校验画在每组的最后几块硬盘上。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每顆硬碟都視為已安裝的最小硬碟的容量，較大硬碟的其餘部分顯示為未使用。可用空間等於該容量乘以扣除備援後剩餘的硬碟數：RAID 1 和 Triple Mirror 為一顆，RAID 10 為一半，RAID 5 為總數減一，RAID 6 為總數減二，RAID-TP 為總數減三，RAID 50 和 RAID 60 為每個子群組減一或減二。此處不套用 RAID-Z 額外負荷估計：QuTS hero 以 ZFS 為基礎，但 QNAP 並未說明其 RAID 類型與 RAID-Z 的對應關係，因此這裡不使用 ZFS 頁面的填補估計。以上僅為 RAID 本身的計算。QNAP 還會保留計算機未扣除的空間（每顆硬碟上的系統空間、每個儲存池的一部分，以及啟用快照時的快照空間），因此 NAS 顯示的容量會更少。此外，QNAP 自家的工具以標示為 TB 的二進位單位顯示，比這裡的十進位數字更低；結果下方的一行會列出二進位數字。QNAP 會將同位元分散到各硬碟；為了讓圖示易於閱讀，圖中將其畫在每個群組的最後幾顆硬碟上。"
+          }
+        }
+      }
+    },
+    "qnap_hero_cons" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP hat kein hybrides RAID wie SHR von Synology. In einer RAID-Gruppe zählt jedes Laufwerk nur mit der Größe des kleinsten, und der Rest jedes größeren Laufwerks bleibt ungenutzt. Für gemischte Größen empfiehlt QNAP selbst eine eigene RAID-Gruppe je Laufwerksgröße, zusammengefasst in einem Speicherpool.\nReserviert auf jedem Laufwerk mehr Systemspeicher als QTS\nRAID 1 nimmt genau zwei Laufwerke auf und Triple Mirror genau drei; RAID 5, 6, 10 und RAID-TP höchstens 16"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP has no hybrid RAID like Synology’s SHR. In one RAID group every drive counts as the size of the smallest, and the rest of each larger drive goes unused. QNAP’s own advice for mixed sizes is a separate RAID group for each drive size, combined in a storage pool.\nReserves more system space on every drive than QTS does\nRAID 1 takes exactly two drives and Triple Mirror exactly three; RAID 5, 6, 10 and RAID-TP at most 16"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP no tiene un RAID híbrido como el SHR de Synology. En un grupo RAID cada unidad cuenta como si tuviera el tamaño de la más pequeña, y el resto de cada unidad más grande queda sin usar. Para tamaños distintos, la propia QNAP aconseja un grupo RAID aparte para cada tamaño de unidad, combinados en un pool de almacenamiento.\nReserva más espacio del sistema en cada unidad que QTS\nRAID 1 admite exactamente dos unidades y Triple Mirror exactamente tres; RAID 5, 6, 10 y RAID-TP, un máximo de 16"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP ne propose pas de RAID hybride comme le SHR de Synology. Dans un groupe RAID, chaque disque compte pour la taille du plus petit, et le reste de chaque disque plus grand demeure inutilisé. Pour des tailles différentes, QNAP conseille de créer un groupe RAID distinct par taille de disque, puis de les réunir dans un pool de stockage.\nRéserve plus d’espace système sur chaque disque que QTS\nLe RAID 1 accepte exactement deux disques et le Triple Mirror exactement trois ; les RAID 5, 6, 10 et RAID-TP, 16 au maximum"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP non ha un RAID ibrido come l’SHR di Synology. In un gruppo RAID ogni disco conta come se avesse la dimensione del più piccolo, e il resto di ogni disco più grande rimane inutilizzato. Per dimensioni diverse, QNAP stessa consiglia un gruppo RAID separato per ogni dimensione di disco, riuniti in un pool di archiviazione.\nRiserva più spazio di sistema su ogni disco rispetto a QTS\nRAID 1 accetta esattamente due dischi e Triple Mirror esattamente tre; RAID 5, 6, 10 e RAID-TP al massimo 16"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAPにはSynologyのSHRのようなハイブリッドRAIDがありません。1つのRAIDグループでは、すべてのドライブが最も小さいドライブの容量として扱われ、大きいドライブの残りは未使用になります。容量が混在する場合、QNAPはドライブ容量ごとに別のRAIDグループを作り、1つのストレージプールにまとめることを推奨しています。\n各ドライブに確保するシステム領域がQTSより大きい\nRAID 1はちょうど2台、Triple Mirrorはちょうど3台、RAID 5、6、10、RAID-TPは最大16台まで"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP에는 Synology의 SHR 같은 하이브리드 RAID가 없습니다. 하나의 RAID 그룹에서는 모든 드라이브가 가장 작은 드라이브의 크기로 계산되며, 더 큰 드라이브의 나머지 공간은 사용되지 않습니다. 크기가 다른 드라이브를 섞을 때 QNAP은 드라이브 크기별로 RAID 그룹을 따로 만들어 하나의 스토리지 풀로 묶을 것을 권장합니다.\nQTS보다 드라이브마다 더 많은 시스템 공간을 예약함\nRAID 1은 드라이브가 정확히 2개, Triple Mirror는 정확히 3개, RAID 5, 6, 10 및 RAID-TP는 최대 16개"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A QNAP não tem um RAID híbrido como o SHR da Synology. Em um grupo RAID, cada unidade conta como se tivesse o tamanho da menor, e o restante de cada unidade maior fica sem uso. Para tamanhos diferentes, a própria QNAP recomenda um grupo RAID separado para cada tamanho de unidade, combinados em um pool de armazenamento.\nReserva mais espaço de sistema em cada unidade do que o QTS\nO RAID 1 aceita exatamente duas unidades e o Triple Mirror exatamente três; os RAID 5, 6, 10 e RAID-TP, no máximo 16"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "У QNAP нет гибридного RAID наподобие SHR от Synology. В одной группе RAID каждый диск считается равным самому маленькому, а остаток каждого более ёмкого диска не используется. Для дисков разной ёмкости сама QNAP советует создавать отдельную группу RAID для каждой ёмкости и объединять их в пул хранения.\nРезервирует на каждом диске больше системного места, чем QTS\nВ RAID 1 ровно два диска, в Triple Mirror ровно три; в RAID 5, 6, 10 и RAID-TP не более 16"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP 没有类似 Synology SHR 的混合 RAID。在一个 RAID 组中，每块硬盘都按最小硬盘的容量计算，较大硬盘的其余部分不会被使用。对于容量不一的硬盘，QNAP 官方建议为每种硬盘容量单独建立一个 RAID 组，再组合到一个存储池中。\n每块硬盘上预留的系统空间比 QTS 多\nRAID 1 只能使用两块硬盘，Triple Mirror 只能使用三块；RAID 5、6、10 和 RAID-TP 最多 16 块"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP 沒有類似 Synology SHR 的混合式 RAID。在一個 RAID 群組中，每顆硬碟都視為最小硬碟的容量，較大硬碟的其餘部分不會被使用。對於容量不一的硬碟，QNAP 官方建議為每種硬碟容量各建立一個 RAID 群組，再組合到一個儲存池中。\n每顆硬碟上保留的系統空間比 QTS 多\nRAID 1 只能使用兩顆硬碟，Triple Mirror 只能使用三顆；RAID 5、6、10 和 RAID-TP 最多 16 顆"
+          }
+        }
+      }
+    },
+    "qnap_hero_description" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero ist das auf ZFS basierende NAS-Betriebssystem von QNAP; das andere ist QTS. Neben RAID 1, 5, 6, 10, 50 und 60 bietet es Triple Mirror, das drei Kopien vorhält, und RAID-TP, das drei Laufwerke an Parität vorhält. Dieser Rechner bildet eine RAID-Gruppe aus den Laufwerken in diesen Schächten ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero is QNAP’s NAS operating system built on ZFS; the other is QTS. Besides RAID 1, 5, 6, 10, 50 and 60 it offers Triple Mirror, which keeps three copies, and RAID-TP, which keeps three drives’ worth of parity. This calculator models one RAID group built from the drives in these bays."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero es el sistema operativo para NAS de QNAP basado en ZFS; el otro es QTS. Además de RAID 1, 5, 6, 10, 50 y 60, ofrece Triple Mirror, que guarda tres copias, y RAID-TP, que reserva el equivalente a tres unidades para paridad. Esta calculadora modela un grupo RAID formado por las unidades de estas bahías."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero est le système d’exploitation NAS de QNAP fondé sur ZFS ; l’autre est QTS. Outre les RAID 1, 5, 6, 10, 50 et 60, il propose le Triple Mirror, qui conserve trois copies, et le RAID-TP, qui consacre l’équivalent de trois disques à la parité. Ce calculateur modélise un seul groupe RAID constitué des disques de ces baies."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero è il sistema operativo per NAS di QNAP basato su ZFS; l’altro è QTS. Oltre a RAID 1, 5, 6, 10, 50 e 60 offre Triple Mirror, che mantiene tre copie, e RAID-TP, che riserva l’equivalente di tre dischi alla parità. Questo calcolatore modella un gruppo RAID formato dai dischi in questi alloggiamenti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS heroはZFSをベースにしたQNAPのNAS用オペレーティングシステムで、もう1つはQTSです。RAID 1、5、6、10、50、60に加えて、3つのコピーを保持するTriple Mirrorと、ドライブ3台分のパリティを持つRAID-TPを利用できます。この計算機は、これらのベイのドライブで構成した1つのRAIDグループをモデル化します。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero는 ZFS를 기반으로 한 QNAP의 NAS 운영 체제이며, 다른 하나는 QTS입니다. RAID 1, 5, 6, 10, 50, 60 외에 사본 3개를 유지하는 Triple Mirror와 드라이브 3개 분량의 패리티를 유지하는 RAID-TP를 제공합니다. 이 계산기는 이 베이들의 드라이브로 구성한 RAID 그룹 하나를 모델링합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O QuTS hero é o sistema operacional para NAS da QNAP baseado em ZFS; o outro é o QTS. Além dos RAID 1, 5, 6, 10, 50 e 60, ele oferece o Triple Mirror, que mantém três cópias, e o RAID-TP, que reserva o equivalente a três unidades para paridade. Esta calculadora modela um grupo RAID formado pelas unidades destas baias."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero является операционной системой QNAP для NAS на основе ZFS; вторая называется QTS. Помимо RAID 1, 5, 6, 10, 50 и 60 она предлагает Triple Mirror с тремя копиями данных и RAID-TP, где под чётность отведена ёмкость трёх дисков. Калькулятор моделирует одну группу RAID из дисков в этих отсеках."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero 是 QNAP 基于 ZFS 的 NAS 操作系统，另一款是 QTS。除 RAID 1、5、6、10、50 和 60 外，它还提供保留三份副本的 Triple Mirror，以及保留三块硬盘容量校验数据的 RAID-TP。本计算器模拟由这些盘位中的硬盘组成的一个 RAID 组。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QuTS hero 是 QNAP 以 ZFS 為基礎的 NAS 作業系統，另一款是 QTS。除了 RAID 1、5、6、10、50 和 60 之外，它還提供保留三份副本的 Triple Mirror，以及保留相當於三顆硬碟同位元的 RAID-TP。本計算機模擬由這些硬碟槽中的硬碟組成的一個 RAID 群組。"
+          }
+        }
+      }
+    },
+    "qnap_hero_pros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfsummen erkennen stille Datenfehler und reparieren sie aus der Redundanz\nRAID-TP übersteht drei beliebige Laufwerksausfälle\nKomprimierung ist standardmäßig aktiviert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Checksums detect silent corruption and repair it from the redundancy\nRAID-TP survives any three drive failures\nCompression is on by default"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las sumas de verificación detectan la corrupción silenciosa y la reparan con la redundancia\nRAID-TP sobrevive a tres fallos de unidad cualesquiera\nLa compresión viene activada de forma predeterminada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les sommes de contrôle détectent la corruption silencieuse et la réparent à partir de la redondance\nLe RAID-TP survit à trois pannes de disque quelconques\nLa compression est activée par défaut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I checksum rilevano la corruzione silente e la riparano dalla ridondanza\nRAID-TP sopravvive a tre guasti qualsiasi dei dischi\nLa compressione è attiva per impostazione predefinita"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "チェックサムがサイレントなデータ破損を検出し、冗長データから修復\nRAID-TPはどの3台のドライブ故障にも耐えられる\n圧縮がデフォルトで有効"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "체크섬으로 겉으로 드러나지 않는 데이터 손상을 감지하고 중복 데이터에서 복구\nRAID-TP는 어떤 드라이브 3개의 장애도 견딤\n압축이 기본적으로 켜져 있음"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Somas de verificação detectam corrupção silenciosa e a reparam com a redundância\nO RAID-TP sobrevive à falha de quaisquer três unidades\nA compressão vem ativada por padrão"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Контрольные суммы выявляют скрытые повреждения данных и исправляют их за счёт избыточности\nRAID-TP выдерживает отказ любых трёх дисков\nСжатие включено по умолчанию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "校验和可检测静默损坏，并利用冗余数据修复\nRAID-TP 可承受任意三块硬盘故障\n默认启用压缩"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "總和檢查碼可偵測無聲損毀，並利用備援資料修復\nRAID-TP 可承受任意三顆硬碟故障\n預設啟用壓縮"
+          }
+        }
+      }
+    },
+    "qnap_hero_use_cases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unternehmensspeicher, bei dem Datenintegrität an erster Stelle steht\nSpeicher für virtuelle Maschinen und Datenbanken\nArchive mit vielen Snapshots"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business storage where data integrity matters most\nVirtual machine and database storage\nArchives that keep many snapshots"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Almacenamiento empresarial donde la integridad de los datos es lo más importante\nAlmacenamiento para máquinas virtuales y bases de datos\nArchivos que conservan muchas instantáneas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stockage professionnel où l’intégrité des données prime\nStockage de machines virtuelles et de bases de données\nArchives conservant de nombreux instantanés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage aziendale in cui l’integrità dei dati conta più di tutto\nStorage per macchine virtuali e database\nArchivi che conservano molti snapshot"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "データの整合性を最優先する業務用ストレージ\n仮想マシンやデータベースのストレージ\n多数のスナップショットを保持するアーカイブ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "데이터 무결성이 가장 중요한 업무용 스토리지\n가상 머신 및 데이터베이스 스토리지\n스냅샷을 많이 보관하는 아카이브"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Armazenamento corporativo em que a integridade dos dados é o mais importante\nArmazenamento de máquinas virtuais e bancos de dados\nArquivos que mantêm muitos snapshots"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Корпоративное хранилище, где важнее всего целостность данных\nХранилище для виртуальных машин и баз данных\nАрхивы с большим числом снимков"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最看重数据完整性的企业存储\n虚拟机和数据库存储\n保留大量快照的归档"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "最重視資料完整性的企業儲存\n虛擬機器與資料庫儲存\n保留大量快照的封存"
+          }
+        }
+      }
+    },
+    "qnap_not_affiliated" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steht in keiner Verbindung zu QNAP Systems, Inc. und wird von QNAP Systems, Inc. weder unterstützt noch empfohlen. QNAP, QTS und QuTS hero sind Marken von QNAP Systems, Inc."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not affiliated with or endorsed by QNAP Systems, Inc. QNAP, QTS and QuTS hero are trademarks of QNAP Systems, Inc."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin afiliación ni respaldo de QNAP Systems, Inc. QNAP, QTS y QuTS hero son marcas comerciales de QNAP Systems, Inc."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non affilié à QNAP Systems, Inc. ni approuvé par elle. QNAP, QTS et QuTS hero sont des marques de QNAP Systems, Inc."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non affiliato né approvato da QNAP Systems, Inc. QNAP, QTS e QuTS hero sono marchi di QNAP Systems, Inc."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP Systems, Inc.とは提携しておらず、同社の承認も受けていません。QNAP、QTSおよびQuTS heroはQNAP Systems, Inc.の商標です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QNAP Systems, Inc.와 제휴 관계가 없으며 QNAP Systems, Inc.의 승인을 받지 않았습니다. QNAP, QTS 및 QuTS hero는 QNAP Systems, Inc.의 상표입니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não afiliado à QNAP Systems, Inc. nem endossado por ela. QNAP, QTS e QuTS hero são marcas comerciais da QNAP Systems, Inc."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение не связано с компанией QNAP Systems, Inc. и не одобрено ею. QNAP, QTS и QuTS hero являются товарными знаками QNAP Systems, Inc."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本 App 与 QNAP Systems, Inc. 无关联，亦未获其认可。QNAP、QTS 和 QuTS hero 是 QNAP Systems, Inc. 的商标。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本 App 與 QNAP Systems, Inc. 無任何關係，亦未獲其認可。QNAP、QTS 和 QuTS hero 是 QNAP Systems, Inc. 的商標。"
+          }
+        }
+      }
+    },
+    "qnap_odd_drives" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 braucht eine gerade Anzahl von Laufwerken."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 needs an even number of drives."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 requiere un número par de unidades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 nécessite un nombre pair de disques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 richiede un numero pari di dischi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10には偶数台のドライブが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10에는 드라이브가 짝수 개 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O RAID 10 requer um número par de unidades."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Для RAID 10 нужно чётное число дисков."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 需要偶数块硬盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 10 需要偶數顆硬碟。"
+          }
+        }
+      }
+    },
+    "qnap_os" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betriebssystem"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Operating System"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema operativo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Système d’exploitation"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema operativo"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オペレーティングシステム"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "운영 체제"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema operacional"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Операционная система"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作系统"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "作業系統"
+          }
+        }
+      }
+    },
+    "qnap_pros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laufwerke später zu einer RAID-Gruppe hinzufügen oder eines nach dem anderen durch größere ersetzen\nRAID 6 übersteht zwei beliebige Laufwerksausfälle\nRAID 50 und RAID 60 teilen viele Laufwerke in Untergruppen auf, deren Rebuild schneller geht als bei einer einzigen breiten Gruppe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add drives to a RAID group later, or replace them one at a time with larger ones\nRAID 6 survives any two drive failures\nRAID 50 and RAID 60 split many drives into subgroups, which rebuild faster than one wide group"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite añadir unidades a un grupo RAID más adelante, o sustituirlas de una en una por otras más grandes\nRAID 6 sobrevive a dos fallos de unidad cualesquiera\nRAID 50 y RAID 60 dividen muchas unidades en subgrupos, que se reconstruyen más rápido que un solo grupo ancho"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajout ultérieur de disques à un groupe RAID, ou remplacement un à un par des disques plus grands\nLe RAID 6 survit à deux pannes de disque quelconques\nLes RAID 50 et RAID 60 répartissent de nombreux disques en sous-groupes, qui se reconstruisent plus vite qu’un seul grand groupe"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si possono aggiungere dischi a un gruppo RAID in seguito, o sostituirli uno alla volta con dischi più grandi\nRAID 6 sopravvive a due guasti qualsiasi dei dischi\nRAID 50 e RAID 60 dividono molti dischi in sottogruppi, che si ricostruiscono più in fretta di un unico gruppo ampio"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "後からRAIDグループにドライブを追加したり、1台ずつ大容量のものに交換したりできる\nRAID 6はどの2台のドライブ故障にも耐えられる\nRAID 50とRAID 60は多数のドライブをサブグループに分けるため、1つの大きなグループより再構築が速い"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "나중에 RAID 그룹에 드라이브를 추가하거나 하나씩 더 큰 드라이브로 교체 가능\nRAID 6은 어떤 드라이브 2개의 장애도 견딤\nRAID 50과 RAID 60은 많은 드라이브를 하위 그룹으로 나누어, 넓은 그룹 하나보다 재구축이 빠름"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permite adicionar unidades a um grupo RAID depois, ou trocá-las uma de cada vez por maiores\nO RAID 6 sobrevive à falha de quaisquer duas unidades\nO RAID 50 e o RAID 60 dividem muitas unidades em subgrupos, que são reconstruídos mais rápido que um único grupo largo"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Диски можно добавлять в группу RAID позже или по одному заменять на более ёмкие\nRAID 6 выдерживает отказ любых двух дисков\nRAID 50 и RAID 60 делят много дисков на подгруппы, которые восстанавливаются быстрее одной широкой группы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可以日后向 RAID 组添加硬盘，或逐块更换为更大的硬盘\nRAID 6 可承受任意两块硬盘故障\nRAID 50 和 RAID 60 把大量硬盘分成子组，重建速度比单个宽组更快"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "可日後在 RAID 群組中加入硬碟，或逐顆更換為更大的硬碟\nRAID 6 可承受任意兩顆硬碟故障\nRAID 50 與 RAID 60 會將大量硬碟分成子群組，重建速度比單一寬群組更快"
+          }
+        }
+      }
+    },
+    "qnap_smallest_note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Jedes Laufwerk zählt als %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: every drive counts as %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: cada unidad cuenta como %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ : chaque disque compte pour %2$@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: ogni disco conta come %2$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：すべてのドライブが%2$@として扱われます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: 모든 드라이브를 %2$@ 크기로 계산합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: cada unidade conta como %2$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: каждый диск считается как %2$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：每块硬盘都按 %2$@ 计算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@：每顆硬碟都視為 %2$@。"
+          }
+        }
+      }
+    },
+    "qnap_too_few" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ braucht mindestens %2$d Laufwerke."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ needs at least %2$d drives."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ requiere al menos %2$d unidades."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nécessite au moins %2$d disques."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ richiede almeno %2$d dischi."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@には%2$d台以上のドライブが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@에는 드라이브가 %2$d개 이상 필요합니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %1$@ requer pelo menos %2$d unidades."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Минимум дисков для %1$@: %2$d."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 至少需要 %2$d 块硬盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 至少需要 %2$d 顆硬碟。"
+          }
+        }
+      }
+    },
+    "qnap_too_many" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ nimmt in einer RAID-Gruppe höchstens %2$d Laufwerke auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ takes at most %2$d drives in one RAID group."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ admite como máximo %2$d unidades en un grupo RAID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ accepte au maximum %2$d disques dans un groupe RAID."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ accetta al massimo %2$d dischi in un gruppo RAID."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@は1つのRAIDグループで最大%2$d台のドライブまでです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@에는 RAID 그룹 하나에 드라이브를 최대 %2$d개까지 넣을 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O %1$@ aceita no máximo %2$d unidades em um grupo RAID."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Максимум дисков в одной группе RAID для %1$@: %2$d."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 的一个 RAID 组最多使用 %2$d 块硬盘。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 的一個 RAID 群組最多使用 %2$d 顆硬碟。"
+          }
+        }
+      }
+    },
+    "qnap_use_cases" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heim- und Kleinbüro-NAS mit Laufwerken einer Größe\nMediatheken und Backups\nGroße Arrays, aufgeteilt in RAID-50- oder RAID-60-Untergruppen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Home and small-office NAS with drives of one size\nMedia libraries and backups\nLarge arrays split into RAID 50 or RAID 60 subgroups"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAS domésticos y de pequeñas oficinas con unidades de un solo tamaño\nBibliotecas multimedia y backups\nConjuntos grandes divididos en subgrupos RAID 50 o RAID 60"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAS domestiques et de petits bureaux avec des disques de même taille\nMédiathèques et sauvegardes\nGrandes grappes réparties en sous-groupes RAID 50 ou RAID 60"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAS domestici e per piccoli uffici con dischi di una sola dimensione\nLibrerie multimediali e backup\nArray di grandi dimensioni divisi in sottogruppi RAID 50 o RAID 60"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ容量のドライブで構成する家庭用・小規模オフィス用NAS\nメディアライブラリとバックアップ\nRAID 50またはRAID 60のサブグループに分けた大規模アレイ"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "크기가 같은 드라이브로 구성한 가정용 및 소규모 사무실용 NAS\n미디어 라이브러리 및 백업\nRAID 50 또는 RAID 60 하위 그룹으로 나눈 대규모 어레이"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAS domésticos e de pequenos escritórios com unidades de um só tamanho\nBibliotecas de mídia e backups\nConjuntos grandes divididos em subgrupos RAID 50 ou RAID 60"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NAS для дома и небольшого офиса с дисками одной ёмкости\nМедиатеки и резервные копии\nБольшие массивы, разбитые на подгруппы RAID 50 или RAID 60"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用相同容量硬盘的家用和小型办公室 NAS\n媒体库和备份\n分成 RAID 50 或 RAID 60 子组的大型阵列"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用相同容量硬碟的家用與小型辦公室 NAS\n媒體庫與備份\n分成 RAID 50 或 RAID 60 子群組的大型陣列"
           }
         }
       }
@@ -5776,7 +7196,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seule la moitié de la capacité brute est utilisable\nNécessite un nombre pair de disques (minimum 4)\nCoût plus élevé par GB utilisable"
+            "value" : "Seule la moitié de la capacité brute est utilisable\nNécessite un nombre pair de disques (minimum 4)\nCoût plus élevé par Go utilisable"
           }
         },
         "it" : {
@@ -5788,7 +7208,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用できるのは総容量の半分だけ\n偶数のドライブが必要（最小4）\n使用可能GBあたりのコストが高い"
+            "value" : "使用できるのは総容量の半分だけ\n偶数のドライブが必要（最小4）\n使用可能容量1GBあたりのコストが高い"
           }
         },
         "ko" : {
@@ -5918,7 +7338,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jusqu’à %d (dépend de quels disques tombent en panne)"
+            "value" : "Jusqu’à %d selon les disques touchés"
           }
         },
         "it" : {
@@ -6196,25 +7616,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo se aprovecha la capacidad de una unidad\nCosto más alto por GB utilizable\nRendimiento de escritura similar a unidad única"
+            "value" : "Solo se aprovecha la capacidad de una unidad\nCosto más alto por GB utilizable\nRendimiento de escritura similar al de un solo disco"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seule la capacité d’un disque est utilisable\nCoût plus élevé par GB utilisable\nPerformances en écriture similaires à un seul disque"
+            "value" : "Seule la capacité d’un disque est utilisable\nCoût plus élevé par Go utilisable\nPerformances en écriture comparables à celles d’un seul disque"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "È utilizzabile solo la capacità di un disco\nCosto più alto per GB utilizzabile\nPrestazioni in scrittura simili a un singolo disco"
+            "value" : "È utilizzabile solo la capacità di un disco\nCosto più alto per GB utilizzabile\nPrestazioni in scrittura simili a quelle di un singolo disco"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用できるのはドライブ1台分の容量だけ\n使用可能GBあたりのコストが高い\n単一ドライブに類似した書き込みパフォーマンス"
+            "value" : "使用できるのはドライブ1台分の容量だけ\n使用可能容量1GBあたりのコストが高い\n書き込み速度はドライブ1台の場合と同程度"
           }
         },
         "ko" : {
@@ -6906,13 +8326,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rendimiento de escritura más lento debido al cálculo de paridad\nLa reconstrucción puede ser lenta con unidades grandes\nRiesgo de pérdida de datos durante reconstrucción si otra unidad falla"
+            "value" : "Rendimiento de escritura más lento debido al cálculo de paridad\nLa reconstrucción puede ser lenta con unidades grandes\nRiesgo de pérdida de datos durante la reconstrucción si otra unidad falla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Performances en écriture plus lentes dues au calcul de parité\nLa reconstruction peut être lente avec de grands disques\nRisque de perte de données pendant reconstruction si un autre disque tombe en panne"
+            "value" : "Performances en écriture plus lentes dues au calcul de parité\nLa reconstruction peut être lente avec de grands disques\nRisque de perte de données pendant la reconstruction si un autre disque tombe en panne"
           }
         },
         "it" : {
@@ -8397,7 +9817,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las sumas de verificación detectan y reparan la corrupción silenciosa\nSin el “write hole” de RAID 5, porque ZFS nunca sobrescribe los datos existentes\nEl mayor espacio utilizable de los niveles RAID-Z"
+            "value" : "Las sumas de verificación detectan y reparan la corrupción silenciosa\nSin el “write hole” de RAID 5, porque ZFS no sobrescribe los datos en el mismo lugar\nEl mayor espacio utilizable de los niveles RAID-Z"
           }
         },
         "fr" : {
@@ -8427,7 +9847,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Somas de verificação detectam e reparam corrupção silenciosa\nSem o “write hole” do RAID 5, porque o ZFS nunca sobrescreve dados existentes\nO maior espaço utilizável entre os níveis RAID-Z"
+            "value" : "Somas de verificação detectam e reparam corrupção silenciosa\nSem o “write hole” do RAID 5, porque o ZFS não sobrescreve os dados no mesmo local\nO maior espaço utilizável entre os níveis RAID-Z"
           }
         },
         "ru" : {
@@ -10498,7 +11918,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储为当前配置"
+            "value" : "保存为当前配置"
           }
         },
         "zh-Hant" : {
@@ -10515,7 +11935,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichere deine Laufwerke, um sie mit Upgrades zu vergleichen."
+            "value" : "Sichere deine aktuelle Konfiguration, um zu sehen, wie viel Platz ein Upgrade bringt."
           }
         },
         "en" : {
@@ -10527,55 +11947,197 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda tus discos para compararlos con las mejoras."
+            "value" : "Guarda tu configuración actual para ver cuánto espacio ganarías con cada ampliación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrez vos disques pour les comparer aux mises à niveau."
+            "value" : "Enregistrez votre configuration actuelle pour voir combien d’espace vous gagneriez en changeant de disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salva i dischi attuali per confrontarli con gli aggiornamenti."
+            "value" : "Salva la configurazione attuale per vedere quanto spazio guadagneresti con ogni espansione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在のドライブを保存すると、アップグレード後の構成と比較できます。"
+            "value" : "現在の構成を保存すると、アップグレードでどれだけ容量が増えるか比較できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "드라이브를 저장하면 업그레이드와 비교할 수 있습니다."
+            "value" : "현재 구성을 저장하면 업그레이드할 때 용량이 얼마나 늘어나는지 비교할 수 있습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salve seus discos para compará-los com os upgrades."
+            "value" : "Salve a configuração atual para ver quanto espaço você ganharia com cada ampliação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраните диски, чтобы сравнивать с ними варианты улучшения."
+            "value" : "Сохраните текущую конфигурацию, чтобы сравнить, сколько места даст каждый вариант расширения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储当前的硬盘，即可与升级方案比较。"
+            "value" : "保存当前配置，即可比较每种升级方案能增加多少容量。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存目前的硬碟，即可與升級方案比較。"
+            "value" : "儲存目前的配置，即可比較每種升級方案能增加多少容量。"
+          }
+        }
+      }
+    },
+    "share_app" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teilen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Share"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condividi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "공유"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Compartilhar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Поделиться"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分享"
+          }
+        }
+      }
+    },
+    "share_message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berechne, wie viel Speicherplatz ein RAID- oder NAS-Setup wirklich bietet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Work out how much space a RAID or NAS setup really gives you."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcula cuánto espacio te da de verdad una configuración RAID o NAS."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculez l’espace réellement disponible d’une configuration RAID ou NAS."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcola quanto spazio offre davvero una configurazione RAID o NAS."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAIDやNASの構成で実際に使える容量を計算できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RAID 또는 NAS 구성에서 실제로 쓸 수 있는 용량을 계산해 보세요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calcule quanto espaço uma configuração RAID ou NAS realmente oferece."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Узнайте, сколько места на самом деле даёт конфигурация RAID или NAS."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算出 RAID 或 NAS 配置实际可用的空间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "算出 RAID 或 NAS 配置實際可用的空間。"
           }
         }
       }
@@ -11225,7 +12787,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schacht %1$d (%2$@) durch %3$@ ersetzen"
+            "value" : "Im Schacht %1$d das Laufwerk mit %2$@ durch eines mit %3$@ ersetzen"
           }
         },
         "en" : {
@@ -11237,25 +12799,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sustituir la bahía %1$d (%2$@) por %3$@"
+            "value" : "Cambiar el disco de %2$@ de la bahía %1$d por uno de %3$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplacer la baie %1$d (%2$@) par %3$@"
+            "value" : "Remplacer le disque de %2$@ de la baie %1$d par un disque de %3$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sostituisci l’alloggiamento %1$d (%2$@) con %3$@"
+            "value" : "Sostituisci il disco da %2$@ nell’alloggiamento %1$d con uno da %3$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ベイ%1$d（%2$@）を%3$@に交換"
+            "value" : "ベイ%1$dの%2$@ドライブを%3$@のドライブに交換"
           }
         },
         "ko" : {
@@ -11267,25 +12829,25 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Substituir a baia %1$d (%2$@) por %3$@"
+            "value" : "Trocar o disco de %2$@ da baia %1$d por um de %3$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заменить диск в отсеке %1$d (%2$@) на %3$@"
+            "value" : "Заменить диск ёмкостью %2$@ в отсеке %1$d на диск ёмкостью %3$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将盘位 %1$d（%2$@）换成 %3$@"
+            "value" : "将盘位 %1$d 中的 %2$@ 硬盘换成 %3$@ 硬盘"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將硬碟槽 %1$d（%2$@）更換為 %3$@"
+            "value" : "將硬碟槽 %1$d 中的 %2$@ 硬碟換成 %3$@ 硬碟"
           }
         }
       }
@@ -11344,7 +12906,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Лучшее улучшение"
+            "value" : "Лучший вариант расширения"
           }
         },
         "zh-Hans" : {
@@ -11876,19 +13438,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Casos de Uso Típicos"
+            "value" : "Usos habituales"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cas d’Usage Typiques"
+            "value" : "Usages courants"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Casi d’Uso Tipici"
+            "value" : "Usi tipici"
           }
         },
         "ja" : {
@@ -12515,19 +14077,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacidad Utilizable"
+            "value" : "Capacidad utilizable"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacité Utilisable"
+            "value" : "Capacité utilisable"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacità Utilizzabile"
+            "value" : "Capacità utilizzabile"
           }
         },
         "ja" : {
@@ -12994,6 +14556,77 @@
         }
       }
     },
+    "version_build" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión %1$@ (%2$@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione %1$@ (%2$@)"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン %1$@ (%2$@)"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전 %1$@ (%2$@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %1$@ (%2$@)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %1$@ (%2$@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %1$@ (%2$@)"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %1$@ (%2$@)"
+          }
+        }
+      }
+    },
     "very_high" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -13012,19 +14645,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muy Alta"
+            "value" : "Muy alta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Très Élevée"
+            "value" : "Très élevée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molto Alta"
+            "value" : "Molto alta"
           }
         },
         "ja" : {
@@ -13083,19 +14716,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muy Baja"
+            "value" : "Muy baja"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Très Faible"
+            "value" : "Très faible"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molto Bassa"
+            "value" : "Molto bassa"
           }
         },
         "ja" : {
@@ -13142,7 +14775,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jede RAID‑Z-Gruppe ist %d Laufwerke breit. Sehr breite Gruppen brauchen nach einem Ausfall lange für den Rebuild; mehr, schmalere Gruppen sind schneller wiederhergestellt."
+            "value" : "Jede RAID‑Z-Gruppe umfasst %d Laufwerke. Gruppen mit sehr vielen Laufwerken brauchen nach einem Ausfall lange für den Wiederaufbau. Mehrere kleinere Gruppen lassen sich schneller wiederherstellen."
           }
         },
         "en" : {
@@ -13154,55 +14787,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada grupo RAID‑Z tiene %d unidades de ancho. Los grupos muy anchos tardan mucho en reconstruirse tras un fallo; más grupos, y más estrechos, se reconstruyen antes."
+            "value" : "Cada grupo RAID‑Z tiene %d discos. Los grupos con muchos discos tardan más en reconstruirse tras un fallo. Repartir los discos entre más grupos acorta la reconstrucción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque groupe RAID‑Z fait %d disques de large. Les groupes très larges mettent longtemps à se reconstruire après une panne ; des groupes plus nombreux et plus étroits se reconstruisent plus vite."
+            "value" : "Chaque groupe RAID‑Z compte %d disques. Plus un groupe compte de disques, plus sa reconstruction après une panne est longue. Répartir les disques entre plusieurs petits groupes accélère la reconstruction."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni gruppo RAID‑Z è largo %d dischi. I gruppi molto larghi richiedono molto tempo per la ricostruzione dopo un guasto; più gruppi, più stretti, si ricostruiscono prima."
+            "value" : "Ogni gruppo RAID‑Z contiene %d dischi. Dopo un guasto, ricostruire un gruppo con molti dischi richiede tempo. Suddividere i dischi in più gruppi piccoli accelera la ricostruzione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "各RAID‑Zグループの幅はドライブ%d台です。幅が非常に広いグループは故障後の再構築に長い時間がかかります。より狭いグループを増やすと、再構築が速くなります。"
+            "value" : "各RAID‑Zグループには%d台のドライブがあります。台数の多いグループは、故障後の再構築に時間がかかります。少ない台数で複数のグループに分けると、再構築が速くなります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "각 RAID‑Z 그룹의 폭은 드라이브 %d개입니다. 매우 넓은 그룹은 장애 후 재구축에 오랜 시간이 걸립니다. 더 좁은 그룹을 여러 개 두면 재구축이 더 빠릅니다."
+            "value" : "각 RAID‑Z 그룹의 드라이브 수는 %d개입니다. 그룹에 드라이브가 많으면 장애 후 재구축에 오래 걸립니다. 여러 개의 작은 그룹으로 나누면 재구축이 빨라집니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada grupo RAID‑Z tem %d unidades de largura. Grupos muito largos demoram muito para se reconstruir após uma falha; mais grupos, e mais estreitos, se reconstroem mais rápido."
+            "value" : "Cada grupo RAID‑Z contém %d discos. Grupos com muitos discos levam mais tempo para se reconstruir após uma falha. Distribuir os discos entre mais grupos menores acelera a reconstrução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В каждой группе RAID‑Z дисков: %d. Очень широкие группы долго восстанавливаются после отказа; несколько более узких групп восстанавливаются быстрее."
+            "value" : "Дисков в каждой группе RAID‑Z: %d. Группа с большим числом дисков долго восстанавливается после отказа. Если разделить диски на несколько меньших групп, восстановление пройдёт быстрее."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每个 RAID‑Z 组的宽度为 %d 块硬盘。超宽组在故障后需要很长时间重建；组数更多、每组更窄时，重建更快。"
+            "value" : "每个 RAID‑Z 组有 %d 块硬盘。组内硬盘很多时，故障后重建需要很长时间。将硬盘分成多个较小的组可以加快重建。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每個 RAID‑Z 群組的寬度為 %d 顆硬碟。極寬的群組在故障後需要很長時間重建；改用更多、更窄的群組，重建會更快。"
+            "value" : "每個 RAID‑Z 群組有 %d 顆硬碟。群組內的硬碟很多時，故障後重建會花很長時間。將硬碟分成多個較小的群組可加快重建。"
           }
         }
       }
@@ -13213,7 +14846,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese RAID‑Z-Gruppe ist %d Laufwerke breit. Sehr breite Gruppen brauchen nach einem Ausfall lange für den Rebuild; mehr, schmalere Gruppen sind schneller wiederhergestellt."
+            "value" : "Diese RAID‑Z-Gruppe umfasst %d Laufwerke. Gruppen mit sehr vielen Laufwerken brauchen nach einem Ausfall lange für den Wiederaufbau. Mehrere kleinere Gruppen lassen sich schneller wiederherstellen."
           }
         },
         "en" : {
@@ -13225,55 +14858,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este grupo RAID‑Z tiene %d unidades de ancho. Los grupos muy anchos tardan mucho en reconstruirse tras un fallo; más grupos, y más estrechos, se reconstruyen antes."
+            "value" : "Este grupo RAID‑Z tiene %d discos. Los grupos con muchos discos tardan más en reconstruirse tras un fallo. Repartir los discos entre más grupos acorta la reconstrucción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce groupe RAID‑Z fait %d disques de large. Les groupes très larges mettent longtemps à se reconstruire après une panne ; des groupes plus nombreux et plus étroits se reconstruisent plus vite."
+            "value" : "Ce groupe RAID‑Z compte %d disques. Plus un groupe compte de disques, plus sa reconstruction après une panne est longue. Répartir les disques entre plusieurs petits groupes accélère la reconstruction."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo gruppo RAID‑Z è largo %d dischi. I gruppi molto larghi richiedono molto tempo per la ricostruzione dopo un guasto; più gruppi, più stretti, si ricostruiscono prima."
+            "value" : "Questo gruppo RAID‑Z contiene %d dischi. Dopo un guasto, ricostruire un gruppo con molti dischi richiede tempo. Suddividere i dischi in più gruppi piccoli accelera la ricostruzione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このRAID‑Zグループの幅はドライブ%d台です。幅が非常に広いグループは故障後の再構築に長い時間がかかります。より狭いグループを増やすと、再構築が速くなります。"
+            "value" : "このRAID‑Zグループには%d台のドライブがあります。台数の多いグループは、故障後の再構築に時間がかかります。少ない台数で複数のグループに分けると、再構築が速くなります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 RAID‑Z 그룹의 폭은 드라이브 %d개입니다. 매우 넓은 그룹은 장애 후 재구축에 오랜 시간이 걸립니다. 더 좁은 그룹을 여러 개 두면 재구축이 더 빠릅니다."
+            "value" : "이 RAID‑Z 그룹의 드라이브 수는 %d개입니다. 그룹에 드라이브가 많으면 장애 후 재구축에 오래 걸립니다. 여러 개의 작은 그룹으로 나누면 재구축이 빨라집니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este grupo RAID‑Z tem %d unidades de largura. Grupos muito largos demoram muito para se reconstruir após uma falha; mais grupos, e mais estreitos, se reconstroem mais rápido."
+            "value" : "Este grupo RAID‑Z contém %d discos. Grupos com muitos discos levam mais tempo para se reconstruir após uma falha. Distribuir os discos entre mais grupos menores acelera a reconstrução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этой группе RAID‑Z дисков: %d. Очень широкие группы долго восстанавливаются после отказа; несколько более узких групп восстанавливаются быстрее."
+            "value" : "Дисков в этой группе RAID‑Z: %d. Группа с большим числом дисков долго восстанавливается после отказа. Если разделить диски на несколько меньших групп, восстановление пройдёт быстрее."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 RAID‑Z 组的宽度为 %d 块硬盘。超宽组在故障后需要很长时间重建；组数更多、每组更窄时，重建更快。"
+            "value" : "这个 RAID‑Z 组有 %d 块硬盘。组内硬盘很多时，故障后重建需要很长时间。将硬盘分成多个较小的组可以加快重建。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 RAID‑Z 群組的寬度為 %d 顆硬碟。極寬的群組在故障後需要很長時間重建；改用更多、更窄的群組，重建會更快。"
+            "value" : "這個 RAID‑Z 群組有 %d 顆硬碟。群組內的硬碟很多時，故障後重建會花很長時間。將硬碟分成多個較小的群組可加快重建。"
           }
         }
       }

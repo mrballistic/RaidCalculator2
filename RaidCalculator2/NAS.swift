@@ -15,6 +15,8 @@ enum NASSystem: String, CaseIterable, Identifiable, Codable {
     case zfs
     case snapraid
     case btrfs
+    /// One classic RAID group, on QTS or QuTS hero (see QNAP.swift).
+    case qnap
 
     var id: String { rawValue }
 
@@ -26,6 +28,7 @@ enum NASSystem: String, CaseIterable, Identifiable, Codable {
         case .zfs: "ZFS"
         case .snapraid: "SnapRAID"
         case .btrfs: "Btrfs RAID1"
+        case .qnap: "QNAP"
         }
     }
 
@@ -34,7 +37,7 @@ enum NASSystem: String, CaseIterable, Identifiable, Codable {
     var bayRange: ClosedRange<Int> {
         switch self {
         case .synology: 2...12
-        case .unraid, .zfs, .snapraid, .btrfs: 2...30
+        case .unraid, .zfs, .snapraid, .btrfs, .qnap: 2...30
         }
     }
 
@@ -45,12 +48,23 @@ enum NASSystem: String, CaseIterable, Identifiable, Codable {
         case .unraid: 1...2
         case .snapraid: 1...6
         case .zfs: 1...3
-        case .synology, .btrfs: nil
+        case .synology, .btrfs, .qnap: nil
         }
     }
 
-    /// Prefix for this system's info-sheet keys (unraid_description…).
+    /// Prefix for this system's info-sheet keys (unraid_description…). QNAP's
+    /// two operating systems have a sheet each; see `infoKeyPrefix(qnapOS:)`.
     var stringKeyPrefix: String { rawValue }
+
+    /// The info-sheet prefix for the settings in use: QuTS hero has its own copy.
+    func infoKeyPrefix(qnapOS: QNAPOS) -> String {
+        self == .qnap && qnapOS == .hero ? "qnap_hero" : stringKeyPrefix
+    }
+
+    /// The info sheet's title: the system, and for QNAP its operating system.
+    func infoTitle(qnapOS: QNAPOS) -> String {
+        self == .qnap ? "\(displayName) \(qnapOS.displayName)" : displayName
+    }
 
     /// The trademark line its info sheet ends with, if it needs one.
     var notAffiliatedKey: String? {
@@ -58,6 +72,7 @@ enum NASSystem: String, CaseIterable, Identifiable, Codable {
         case .synology: "not_affiliated"
         case .unraid: "unraid_not_affiliated"
         case .zfs: "zfs_not_affiliated"
+        case .qnap: "qnap_not_affiliated"
         case .snapraid, .btrfs: nil
         }
     }
@@ -70,13 +85,23 @@ struct NASSettings: Codable, Equatable {
     var unraidParity: Int = 1
     var snapraidParity: Int = 1
     var zfsParity: Int = 1
+    var qnapOS: QNAPOS = .qts
+    var qnapType: QNAPRaidType = .raid5
+    /// The subgroups of a QNAP RAID 50 or RAID 60 group; other types ignore it.
+    var qnapGroups: Int = 2
+
+    /// Switches QNAP's operating system. A type QTS doesn't have becomes RAID 6 there.
+    mutating func setQNAPOS(_ os: QNAPOS) {
+        qnapOS = os
+        if os == .qts, qnapType.heroOnly { qnapType = .raid6 }
+    }
 
     func parity(for system: NASSystem) -> Int? {
         switch system {
         case .unraid: unraidParity
         case .snapraid: snapraidParity
         case .zfs: zfsParity
-        case .synology, .btrfs: nil
+        case .synology, .btrfs, .qnap: nil
         }
     }
 
@@ -85,8 +110,24 @@ struct NASSettings: Codable, Equatable {
         case .unraid: unraidParity = value
         case .snapraid: snapraidParity = value
         case .zfs: zfsParity = value
-        case .synology, .btrfs: break
+        case .synology, .btrfs, .qnap: break
         }
+    }
+}
+
+// In an extension so the struct keeps its memberwise initializer.
+extension NASSettings {
+    /// Settings stored before a field existed decode with its default, rather
+    /// than failing and losing every other setting.
+    init(from decoder: Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        synologyType = try values.decodeIfPresent(SynologyRaidType.self, forKey: .synologyType) ?? .shr1
+        unraidParity = try values.decodeIfPresent(Int.self, forKey: .unraidParity) ?? 1
+        snapraidParity = try values.decodeIfPresent(Int.self, forKey: .snapraidParity) ?? 1
+        zfsParity = try values.decodeIfPresent(Int.self, forKey: .zfsParity) ?? 1
+        qnapOS = try values.decodeIfPresent(QNAPOS.self, forKey: .qnapOS) ?? .qts
+        qnapType = try values.decodeIfPresent(QNAPRaidType.self, forKey: .qnapType) ?? .raid5
+        qnapGroups = try values.decodeIfPresent(Int.self, forKey: .qnapGroups) ?? 2
     }
 }
 
@@ -103,6 +144,9 @@ struct NASSetup: Codable, Equatable {
         switch system {
         case .synology: return settings.synologyType == other.settings.synologyType
         case .btrfs: return true
+        case .qnap:
+            let a = settings, b = other.settings
+            return a.qnapOS == b.qnapOS && a.qnapType == b.qnapType && (a.qnapType.width == nil || a.qnapGroups == b.qnapGroups)
         case .unraid, .zfs, .snapraid: return settings.parity(for: system) == other.settings.parity(for: system)
         }
     }
@@ -120,6 +164,7 @@ struct NASCalculator {
     private let synology = SynologyCalculator()
     private let zfs = ZFSMixedCalculator()
     private let btrfs = BtrfsRaid1Calculator()
+    private let qnap = QNAPCalculator()
 
     func calculate(_ setup: NASSetup) -> BayResult {
         let parity = setup.settings.parity(for: setup.system) ?? 0
@@ -129,6 +174,7 @@ struct NASCalculator {
         case .snapraid: return ParityArrayCalculator(systemName: setup.system.displayName).calculate(bays: setup.bays, parity: parity)
         case .zfs: return zfs.calculate(bays: setup.bays, parity: parity)
         case .btrfs: return btrfs.calculate(bays: setup.bays)
+        case .qnap: return qnap.calculate(bays: setup.bays, type: setup.settings.qnapType, groups: setup.settings.qnapGroups)
         }
     }
 
@@ -144,6 +190,8 @@ struct NASCalculator {
     ///   needs RAID-Z expansion (OpenZFS 2.3+), so it isn't suggested.
     /// - Btrfs RAID1: a drive the size of the largest, into an empty bay or in
     ///   place of the smallest.
+    /// - QNAP: a drive the size of the smallest into an empty bay, or the next
+    ///   size up in place of the one drive holding the rest back.
     func suggestion(_ setup: NASSetup) -> BaySuggestion? {
         let sizes = setup.bays.compactMap { $0 }
         let emptyBay = setup.bays.firstIndex { $0 == nil }
@@ -152,6 +200,8 @@ struct NASCalculator {
         switch setup.system {
         case .synology:
             return synology.suggestion(bays: setup.bays, type: setup.settings.synologyType)
+        case .qnap:
+            return qnap.suggestion(bays: setup.bays, type: setup.settings.qnapType, groups: setup.settings.qnapGroups)
         case .unraid, .snapraid:
             let parityBays = ParityArrayCalculator.parityBays(bays: setup.bays, parity: setup.settings.parity(for: setup.system) ?? 1)
             guard let paritySize = parityBays.compactMap({ setup.bays[$0] }).min() else { return nil }
@@ -200,7 +250,7 @@ struct NASCalculator {
             return []
         case .zfs:
             return installed > 12 ? [.wideZFSGroup(width: installed)] : []
-        case .synology, .unraid, .btrfs:
+        case .synology, .unraid, .btrfs, .qnap:
             return []
         }
     }

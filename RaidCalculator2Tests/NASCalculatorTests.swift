@@ -145,8 +145,9 @@ struct NASCalculatorTests {
             requestedBayCount: 4,
             shownBayCount: 4
         )
-        #expect(rows.map(\.system) == [.synology, .unraid, .snapraid, .btrfs, .zfs])
-        #expect(rows.map(\.usableCapacity) == [20, 20, 20, 18, 12])
+        // ZFS and QNAP (RAID 5) both count every drive as the 4 TB one.
+        #expect(rows.map(\.system) == [.synology, .unraid, .snapraid, .btrfs, .zfs, .qnap])
+        #expect(rows.map(\.usableCapacity) == [20, 20, 20, 18, 12, 12])
         #expect(rows.allSatisfy { $0.isValid && $0.failuresTolerated == 1 && $0.bayLimit == nil })
         #expect(rows.last?.unusedCapacity == 20)
     }
