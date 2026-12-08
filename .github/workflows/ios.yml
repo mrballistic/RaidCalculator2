@@ -38,7 +38,12 @@ jobs:
           udid=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           rt = json.load(sys.stdin)["devices"]
-          ios = sorted((k for k in rt if ".iOS-" in k), key=lambda k: [int(x) for x in k.split(".iOS-")[1].split("-")])
+          # A runtime built for one device has a suffix ("iOS-27-1-iPhone19-1"): sort on the leading numbers only.
+          def version(k):
+              parts = k.split(".iOS-")[1].split("-")
+              digits = [p for p in parts[:next((i for i, p in enumerate(parts) if not p.isdigit()), len(parts))]]
+              return [int(p) for p in digits]
+          ios = sorted((k for k in rt if ".iOS-" in k), key=version)
           for k in reversed(ios):
               phones = [d for d in rt[k] if d["name"].startswith("iPhone") and "Duo" not in d["name"]]
               if phones:
