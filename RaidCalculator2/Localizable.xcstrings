@@ -120,7 +120,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sobre o %@"
+            "value" : "Sobre %@"
           }
         },
         "ru" : {
@@ -185,7 +185,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "오류가 아니라 조언입니다."
+            "value" : "오류가 아닌 도움말입니다."
           }
         },
         "pt-BR" : {
@@ -516,19 +516,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bahía %d, Vacía"
+            "value" : "Bahía %d, vacía"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Baie %d, Vide"
+            "value" : "Baie %d, vide"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alloggiamento %d, Vuoto"
+            "value" : "Alloggiamento %d, vuoto"
           }
         },
         "ja" : {
@@ -658,19 +658,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaños en TB"
+            "value" : "Capacidades en TB"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tailles en TB"
+            "value" : "Capacités en To"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensioni in TB"
+            "value" : "Capacità in TB"
           }
         },
         "ja" : {
@@ -682,7 +682,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "크기(TB 단위)"
+            "value" : "용량(TB)"
           }
         },
         "pt-BR" : {
@@ -1581,19 +1581,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia la pestaña NAS a este sistema."
+            "value" : "Muestra este sistema en la pestaña NAS."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fait passer l’onglet NAS à ce système."
+            "value" : "Affiche ce système dans l’onglet NAS."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passa la scheda NAS a questo sistema."
+            "value" : "Mostra questo sistema nella scheda NAS."
           }
         },
         "ja" : {
@@ -1865,7 +1865,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contras"
+            "value" : "Inconvenientes"
           }
         },
         "fr" : {
@@ -2007,19 +2007,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaño personalizado…"
+            "value" : "Capacidad personalizada…"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille personnalisée…"
+            "value" : "Capacité personnalisée…"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensione personalizzata…"
+            "value" : "Capacità personalizzata…"
           }
         },
         "ja" : {
@@ -2220,19 +2220,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuración de Unidades"
+            "value" : "Configuración de discos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configuration des Disques"
+            "value" : "Configuration des disques"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Configurazione Dischi"
+            "value" : "Configurazione dei dischi"
           }
         },
         "ja" : {
@@ -2291,19 +2291,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fallos de Unidad Tolerados"
+            "value" : "Fallos de disco tolerados"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pannes de Disques Tolérées"
+            "value" : "Pannes de disque tolérées"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guasti Dischi Tollerati"
+            "value" : "Guasti dei dischi tollerati"
           }
         },
         "ja" : {
@@ -2362,37 +2362,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamaño de Unidad"
+            "value" : "Capacidad del disco"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taille du Disque"
+            "value" : "Capacité du disque"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dimensione Disco"
+            "value" : "Capacità del disco"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ドライブサイズ"
+            "value" : "ドライブ容量"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "드라이브 크기"
+            "value" : "드라이브 용량"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tamanho da unidade"
+            "value" : "Capacidade do disco"
           }
         },
         "ru" : {
@@ -2433,19 +2433,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduce un tamaño de unidad mayor que cero."
+            "value" : "Introduce una capacidad de disco mayor que cero."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisissez une taille de disque supérieure à zéro."
+            "value" : "Saisissez une capacité de disque supérieure à zéro."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci una dimensione del disco maggiore di zero."
+            "value" : "Inserisci una capacità del disco maggiore di zero."
           }
         },
         "ja" : {
@@ -2930,19 +2930,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Introduce un tamaño de unidad."
+            "value" : "Introduce la capacidad del disco."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saisissez une taille de disque."
+            "value" : "Saisissez la capacité du disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inserisci la dimensione del disco."
+            "value" : "Inserisci la capacità del disco."
           }
         },
         "ja" : {
@@ -3220,7 +3220,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$d, jusqu’à %2$d (dépend de quels disques tombent en panne)"
+            "value" : "%1$d, jusqu’à %2$d selon les disques touchés"
           }
         },
         "it" : {
@@ -4847,19 +4847,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Número de Unidades"
+            "value" : "Número de discos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nombre de Disques"
+            "value" : "Nombre de disques"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Numero di Dischi"
+            "value" : "Numero di dischi"
           }
         },
         "ja" : {
@@ -4918,7 +4918,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Descripción General"
+            "value" : "Descripción general"
           }
         },
         "fr" : {
@@ -5202,19 +5202,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calificaciones de Rendimiento"
+            "value" : "Valoraciones de rendimiento"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Évaluations de Performance"
+            "value" : "Évaluation des performances"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valutazioni Prestazioni"
+            "value" : "Valutazioni delle prestazioni"
           }
         },
         "ja" : {
@@ -5273,7 +5273,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pros"
+            "value" : "Ventajas"
           }
         },
         "fr" : {
@@ -5344,19 +5344,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pros y Contras"
+            "value" : "Ventajas e inconvenientes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avantages et Inconvénients"
+            "value" : "Avantages et inconvénients"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro e Contro"
+            "value" : "Pro e contro"
           }
         },
         "ja" : {
@@ -6078,7 +6078,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "체크섬으로 조용한 데이터 손상을 감지하고 중복 데이터에서 복구\nRAID-TP는 어떤 드라이브 3개의 장애도 견딤\n압축이 기본적으로 켜져 있음"
+            "value" : "체크섬으로 겉으로 드러나지 않는 데이터 손상을 감지하고 중복 데이터에서 복구\nRAID-TP는 어떤 드라이브 3개의 장애도 견딤\n압축이 기본적으로 켜져 있음"
           }
         },
         "pt-BR" : {
@@ -7196,7 +7196,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seule la moitié de la capacité brute est utilisable\nNécessite un nombre pair de disques (minimum 4)\nCoût plus élevé par GB utilisable"
+            "value" : "Seule la moitié de la capacité brute est utilisable\nNécessite un nombre pair de disques (minimum 4)\nCoût plus élevé par Go utilisable"
           }
         },
         "it" : {
@@ -7208,7 +7208,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用できるのは総容量の半分だけ\n偶数のドライブが必要（最小4）\n使用可能GBあたりのコストが高い"
+            "value" : "使用できるのは総容量の半分だけ\n偶数のドライブが必要（最小4）\n使用可能容量1GBあたりのコストが高い"
           }
         },
         "ko" : {
@@ -7338,7 +7338,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jusqu’à %d (dépend de quels disques tombent en panne)"
+            "value" : "Jusqu’à %d selon les disques touchés"
           }
         },
         "it" : {
@@ -7616,25 +7616,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo se aprovecha la capacidad de una unidad\nCosto más alto por GB utilizable\nRendimiento de escritura similar a unidad única"
+            "value" : "Solo se aprovecha la capacidad de una unidad\nCosto más alto por GB utilizable\nRendimiento de escritura similar al de un solo disco"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Seule la capacité d’un disque est utilisable\nCoût plus élevé par GB utilisable\nPerformances en écriture similaires à un seul disque"
+            "value" : "Seule la capacité d’un disque est utilisable\nCoût plus élevé par Go utilisable\nPerformances en écriture comparables à celles d’un seul disque"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "È utilizzabile solo la capacità di un disco\nCosto più alto per GB utilizzabile\nPrestazioni in scrittura simili a un singolo disco"
+            "value" : "È utilizzabile solo la capacità di un disco\nCosto più alto per GB utilizzabile\nPrestazioni in scrittura simili a quelle di un singolo disco"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "使用できるのはドライブ1台分の容量だけ\n使用可能GBあたりのコストが高い\n単一ドライブに類似した書き込みパフォーマンス"
+            "value" : "使用できるのはドライブ1台分の容量だけ\n使用可能容量1GBあたりのコストが高い\n書き込み速度はドライブ1台の場合と同程度"
           }
         },
         "ko" : {
@@ -8326,13 +8326,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rendimiento de escritura más lento debido al cálculo de paridad\nLa reconstrucción puede ser lenta con unidades grandes\nRiesgo de pérdida de datos durante reconstrucción si otra unidad falla"
+            "value" : "Rendimiento de escritura más lento debido al cálculo de paridad\nLa reconstrucción puede ser lenta con unidades grandes\nRiesgo de pérdida de datos durante la reconstrucción si otra unidad falla"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Performances en écriture plus lentes dues au calcul de parité\nLa reconstruction peut être lente avec de grands disques\nRisque de perte de données pendant reconstruction si un autre disque tombe en panne"
+            "value" : "Performances en écriture plus lentes dues au calcul de parité\nLa reconstruction peut être lente avec de grands disques\nRisque de perte de données pendant la reconstruction si un autre disque tombe en panne"
           }
         },
         "it" : {
@@ -9817,7 +9817,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Las sumas de verificación detectan y reparan la corrupción silenciosa\nSin el “write hole” de RAID 5, porque ZFS nunca sobrescribe los datos existentes\nEl mayor espacio utilizable de los niveles RAID-Z"
+            "value" : "Las sumas de verificación detectan y reparan la corrupción silenciosa\nSin el “write hole” de RAID 5, porque ZFS no sobrescribe los datos en el mismo lugar\nEl mayor espacio utilizable de los niveles RAID-Z"
           }
         },
         "fr" : {
@@ -9847,7 +9847,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Somas de verificação detectam e reparam corrupção silenciosa\nSem o “write hole” do RAID 5, porque o ZFS nunca sobrescreve dados existentes\nO maior espaço utilizável entre os níveis RAID-Z"
+            "value" : "Somas de verificação detectam e reparam corrupção silenciosa\nSem o “write hole” do RAID 5, porque o ZFS não sobrescreve os dados no mesmo local\nO maior espaço utilizável entre os níveis RAID-Z"
           }
         },
         "ru" : {
@@ -11918,7 +11918,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储为当前配置"
+            "value" : "保存为当前配置"
           }
         },
         "zh-Hant" : {
@@ -11935,7 +11935,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichere deine Laufwerke, um sie mit Upgrades zu vergleichen."
+            "value" : "Sichere deine aktuelle Konfiguration, um zu sehen, wie viel Platz ein Upgrade bringt."
           }
         },
         "en" : {
@@ -11947,55 +11947,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guarda tus discos para compararlos con las mejoras."
+            "value" : "Guarda tu configuración actual para ver cuánto espacio ganarías con cada ampliación."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistrez vos disques pour les comparer aux mises à niveau."
+            "value" : "Enregistrez votre configuration actuelle pour voir combien d’espace vous gagneriez en changeant de disque."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salva i dischi attuali per confrontarli con gli aggiornamenti."
+            "value" : "Salva la configurazione attuale per vedere quanto spazio guadagneresti con ogni espansione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "現在のドライブを保存すると、アップグレード後の構成と比較できます。"
+            "value" : "現在の構成を保存すると、アップグレードでどれだけ容量が増えるか比較できます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "드라이브를 저장하면 업그레이드와 비교할 수 있습니다."
+            "value" : "현재 구성을 저장하면 업그레이드할 때 용량이 얼마나 늘어나는지 비교할 수 있습니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salve seus discos para compará-los com os upgrades."
+            "value" : "Salve a configuração atual para ver quanto espaço você ganharia com cada ampliação."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраните диски, чтобы сравнивать с ними варианты улучшения."
+            "value" : "Сохраните текущую конфигурацию, чтобы сравнить, сколько места даст каждый вариант расширения."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储当前的硬盘，即可与升级方案比较。"
+            "value" : "保存当前配置，即可比较每种升级方案能增加多少容量。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存目前的硬碟，即可與升級方案比較。"
+            "value" : "儲存目前的配置，即可比較每種升級方案能增加多少容量。"
           }
         }
       }
@@ -12787,7 +12787,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schacht %1$d (%2$@) durch %3$@ ersetzen"
+            "value" : "Im Schacht %1$d das Laufwerk mit %2$@ durch eines mit %3$@ ersetzen"
           }
         },
         "en" : {
@@ -12799,25 +12799,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sustituir la bahía %1$d (%2$@) por %3$@"
+            "value" : "Cambiar el disco de %2$@ de la bahía %1$d por uno de %3$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remplacer la baie %1$d (%2$@) par %3$@"
+            "value" : "Remplacer le disque de %2$@ de la baie %1$d par un disque de %3$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sostituisci l’alloggiamento %1$d (%2$@) con %3$@"
+            "value" : "Sostituisci il disco da %2$@ nell’alloggiamento %1$d con uno da %3$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ベイ%1$d（%2$@）を%3$@に交換"
+            "value" : "ベイ%1$dの%2$@ドライブを%3$@のドライブに交換"
           }
         },
         "ko" : {
@@ -12829,25 +12829,25 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Substituir a baia %1$d (%2$@) por %3$@"
+            "value" : "Trocar o disco de %2$@ da baia %1$d por um de %3$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Заменить диск в отсеке %1$d (%2$@) на %3$@"
+            "value" : "Заменить диск ёмкостью %2$@ в отсеке %1$d на диск ёмкостью %3$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "将盘位 %1$d（%2$@）换成 %3$@"
+            "value" : "将盘位 %1$d 中的 %2$@ 硬盘换成 %3$@ 硬盘"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將硬碟槽 %1$d（%2$@）更換為 %3$@"
+            "value" : "將硬碟槽 %1$d 中的 %2$@ 硬碟換成 %3$@ 硬碟"
           }
         }
       }
@@ -12906,7 +12906,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Лучшее улучшение"
+            "value" : "Лучший вариант расширения"
           }
         },
         "zh-Hans" : {
@@ -13438,19 +13438,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Casos de Uso Típicos"
+            "value" : "Usos habituales"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cas d’Usage Typiques"
+            "value" : "Usages courants"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Casi d’Uso Tipici"
+            "value" : "Usi tipici"
           }
         },
         "ja" : {
@@ -14077,19 +14077,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacidad Utilizable"
+            "value" : "Capacidad utilizable"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacité Utilisable"
+            "value" : "Capacité utilisable"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Capacità Utilizzabile"
+            "value" : "Capacità utilizzabile"
           }
         },
         "ja" : {
@@ -14645,19 +14645,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muy Alta"
+            "value" : "Muy alta"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Très Élevée"
+            "value" : "Très élevée"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molto Alta"
+            "value" : "Molto alta"
           }
         },
         "ja" : {
@@ -14716,19 +14716,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muy Baja"
+            "value" : "Muy baja"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Très Faible"
+            "value" : "Très faible"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Molto Bassa"
+            "value" : "Molto bassa"
           }
         },
         "ja" : {
@@ -14775,7 +14775,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jede RAID‑Z-Gruppe ist %d Laufwerke breit. Sehr breite Gruppen brauchen nach einem Ausfall lange für den Rebuild; mehr, schmalere Gruppen sind schneller wiederhergestellt."
+            "value" : "Jede RAID‑Z-Gruppe umfasst %d Laufwerke. Gruppen mit sehr vielen Laufwerken brauchen nach einem Ausfall lange für den Wiederaufbau. Mehrere kleinere Gruppen lassen sich schneller wiederherstellen."
           }
         },
         "en" : {
@@ -14787,55 +14787,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada grupo RAID‑Z tiene %d unidades de ancho. Los grupos muy anchos tardan mucho en reconstruirse tras un fallo; más grupos, y más estrechos, se reconstruyen antes."
+            "value" : "Cada grupo RAID‑Z tiene %d discos. Los grupos con muchos discos tardan más en reconstruirse tras un fallo. Repartir los discos entre más grupos acorta la reconstrucción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chaque groupe RAID‑Z fait %d disques de large. Les groupes très larges mettent longtemps à se reconstruire après une panne ; des groupes plus nombreux et plus étroits se reconstruisent plus vite."
+            "value" : "Chaque groupe RAID‑Z compte %d disques. Plus un groupe compte de disques, plus sa reconstruction après une panne est longue. Répartir les disques entre plusieurs petits groupes accélère la reconstruction."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ogni gruppo RAID‑Z è largo %d dischi. I gruppi molto larghi richiedono molto tempo per la ricostruzione dopo un guasto; più gruppi, più stretti, si ricostruiscono prima."
+            "value" : "Ogni gruppo RAID‑Z contiene %d dischi. Dopo un guasto, ricostruire un gruppo con molti dischi richiede tempo. Suddividere i dischi in più gruppi piccoli accelera la ricostruzione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "各RAID‑Zグループの幅はドライブ%d台です。幅が非常に広いグループは故障後の再構築に長い時間がかかります。より狭いグループを増やすと、再構築が速くなります。"
+            "value" : "各RAID‑Zグループには%d台のドライブがあります。台数の多いグループは、故障後の再構築に時間がかかります。少ない台数で複数のグループに分けると、再構築が速くなります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "각 RAID‑Z 그룹의 폭은 드라이브 %d개입니다. 매우 넓은 그룹은 장애 후 재구축에 오랜 시간이 걸립니다. 더 좁은 그룹을 여러 개 두면 재구축이 더 빠릅니다."
+            "value" : "각 RAID‑Z 그룹의 드라이브 수는 %d개입니다. 그룹에 드라이브가 많으면 장애 후 재구축에 오래 걸립니다. 여러 개의 작은 그룹으로 나누면 재구축이 빨라집니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cada grupo RAID‑Z tem %d unidades de largura. Grupos muito largos demoram muito para se reconstruir após uma falha; mais grupos, e mais estreitos, se reconstroem mais rápido."
+            "value" : "Cada grupo RAID‑Z contém %d discos. Grupos com muitos discos levam mais tempo para se reconstruir após uma falha. Distribuir os discos entre mais grupos menores acelera a reconstrução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В каждой группе RAID‑Z дисков: %d. Очень широкие группы долго восстанавливаются после отказа; несколько более узких групп восстанавливаются быстрее."
+            "value" : "Дисков в каждой группе RAID‑Z: %d. Группа с большим числом дисков долго восстанавливается после отказа. Если разделить диски на несколько меньших групп, восстановление пройдёт быстрее."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每个 RAID‑Z 组的宽度为 %d 块硬盘。超宽组在故障后需要很长时间重建；组数更多、每组更窄时，重建更快。"
+            "value" : "每个 RAID‑Z 组有 %d 块硬盘。组内硬盘很多时，故障后重建需要很长时间。将硬盘分成多个较小的组可以加快重建。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每個 RAID‑Z 群組的寬度為 %d 顆硬碟。極寬的群組在故障後需要很長時間重建；改用更多、更窄的群組，重建會更快。"
+            "value" : "每個 RAID‑Z 群組有 %d 顆硬碟。群組內的硬碟很多時，故障後重建會花很長時間。將硬碟分成多個較小的群組可加快重建。"
           }
         }
       }
@@ -14846,7 +14846,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese RAID‑Z-Gruppe ist %d Laufwerke breit. Sehr breite Gruppen brauchen nach einem Ausfall lange für den Rebuild; mehr, schmalere Gruppen sind schneller wiederhergestellt."
+            "value" : "Diese RAID‑Z-Gruppe umfasst %d Laufwerke. Gruppen mit sehr vielen Laufwerken brauchen nach einem Ausfall lange für den Wiederaufbau. Mehrere kleinere Gruppen lassen sich schneller wiederherstellen."
           }
         },
         "en" : {
@@ -14858,55 +14858,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este grupo RAID‑Z tiene %d unidades de ancho. Los grupos muy anchos tardan mucho en reconstruirse tras un fallo; más grupos, y más estrechos, se reconstruyen antes."
+            "value" : "Este grupo RAID‑Z tiene %d discos. Los grupos con muchos discos tardan más en reconstruirse tras un fallo. Repartir los discos entre más grupos acorta la reconstrucción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ce groupe RAID‑Z fait %d disques de large. Les groupes très larges mettent longtemps à se reconstruire après une panne ; des groupes plus nombreux et plus étroits se reconstruisent plus vite."
+            "value" : "Ce groupe RAID‑Z compte %d disques. Plus un groupe compte de disques, plus sa reconstruction après une panne est longue. Répartir les disques entre plusieurs petits groupes accélère la reconstruction."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Questo gruppo RAID‑Z è largo %d dischi. I gruppi molto larghi richiedono molto tempo per la ricostruzione dopo un guasto; più gruppi, più stretti, si ricostruiscono prima."
+            "value" : "Questo gruppo RAID‑Z contiene %d dischi. Dopo un guasto, ricostruire un gruppo con molti dischi richiede tempo. Suddividere i dischi in più gruppi piccoli accelera la ricostruzione."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このRAID‑Zグループの幅はドライブ%d台です。幅が非常に広いグループは故障後の再構築に長い時間がかかります。より狭いグループを増やすと、再構築が速くなります。"
+            "value" : "このRAID‑Zグループには%d台のドライブがあります。台数の多いグループは、故障後の再構築に時間がかかります。少ない台数で複数のグループに分けると、再構築が速くなります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 RAID‑Z 그룹의 폭은 드라이브 %d개입니다. 매우 넓은 그룹은 장애 후 재구축에 오랜 시간이 걸립니다. 더 좁은 그룹을 여러 개 두면 재구축이 더 빠릅니다."
+            "value" : "이 RAID‑Z 그룹의 드라이브 수는 %d개입니다. 그룹에 드라이브가 많으면 장애 후 재구축에 오래 걸립니다. 여러 개의 작은 그룹으로 나누면 재구축이 빨라집니다."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este grupo RAID‑Z tem %d unidades de largura. Grupos muito largos demoram muito para se reconstruir após uma falha; mais grupos, e mais estreitos, se reconstroem mais rápido."
+            "value" : "Este grupo RAID‑Z contém %d discos. Grupos com muitos discos levam mais tempo para se reconstruir após uma falha. Distribuir os discos entre mais grupos menores acelera a reconstrução."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В этой группе RAID‑Z дисков: %d. Очень широкие группы долго восстанавливаются после отказа; несколько более узких групп восстанавливаются быстрее."
+            "value" : "Дисков в этой группе RAID‑Z: %d. Группа с большим числом дисков долго восстанавливается после отказа. Если разделить диски на несколько меньших групп, восстановление пройдёт быстрее."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 RAID‑Z 组的宽度为 %d 块硬盘。超宽组在故障后需要很长时间重建；组数更多、每组更窄时，重建更快。"
+            "value" : "这个 RAID‑Z 组有 %d 块硬盘。组内硬盘很多时，故障后重建需要很长时间。将硬盘分成多个较小的组可以加快重建。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 RAID‑Z 群組的寬度為 %d 顆硬碟。極寬的群組在故障後需要很長時間重建；改用更多、更窄的群組，重建會更快。"
+            "value" : "這個 RAID‑Z 群組有 %d 顆硬碟。群組內的硬碟很多時，故障後重建會花很長時間。將硬碟分成多個較小的群組可加快重建。"
           }
         }
       }
