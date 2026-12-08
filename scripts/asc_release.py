@@ -62,12 +62,17 @@ def listing(asc: Asc, app_id: str, args) -> None:
             continue
         il, vl = info_locs[locale], ver_locs[locale]
         changes = []
-        if "subtitle" in text and il["attributes"].get("subtitle") != text["subtitle"]:
-            changes.append("subtitle")
+        info_attrs = {k: text[k] for k in ("name", "subtitle") if k in text and il["attributes"].get(k) != text[k]}
+        if info_attrs:
+            changes += sorted(info_attrs)
             if args.go:
                 asc.call("PATCH", f"/appInfoLocalizations/{il['id']}", json={"data": {
-                    "type": "appInfoLocalizations", "id": il["id"], "attributes": {"subtitle": text["subtitle"]}}})
-        attrs = {k: text[k] for k in ("keywords", "whatsNew") if k in text and (vl["attributes"].get(k) or "").strip() != text[k].strip()}
+                    "type": "appInfoLocalizations", "id": il["id"], "attributes": info_attrs}})
+        for k in ("description", "promotionalText", "keywords"):
+            limit = {"description": 4000, "promotionalText": 170, "keywords": 100}[k]
+            if len(text.get(k) or "") > limit:
+                sys.exit(f"error: {locale} {k} is {len(text[k])} characters (limit {limit})")
+        attrs = {k: text[k] for k in ("keywords", "whatsNew", "promotionalText", "description") if k in text and (vl["attributes"].get(k) or "").strip() != text[k].strip()}
         if attrs:
             changes += sorted(attrs)
             if args.go:
