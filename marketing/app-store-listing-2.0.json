@@ -1,0 +1,62 @@
+{
+ "en-US": {
+  "subtitle": "RAID storage & upgrade planner",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,parity,hard drive,homelab,btrfs,zfs,shr,snapraid,raid1",
+  "whatsNew": "RAID Calculator is now NAS Calculator, with a new look that matches nascalculator.com.\n\n• New design: a bigger answer, clearer drive diagrams, and usable capacity that stays in view as you scroll.\n• QNAP joins the NAS tab: QTS and QuTS hero, with RAID 50 and 60, Triple Mirror and RAID-TP.\n• On iPad, the notes for each RAID level and system now sit on the page, under the calculator.\n• Every info panel ends with About this app: the website, a share button and your version.\n• Row labels now grow with the largest text sizes."
+ },
+ "de-DE": {
+  "subtitle": "RAID-Speicher & Upgrade-Planer",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,parität,festplatte,laufwerk,homelab,btrfs,zfs,shr,raid1",
+  "whatsNew": "Aus RAID Calculator wird NAS Calculator, im neuen Look passend zu nascalculator.com.\n\n• Neues Design: ein größeres Ergebnis, klarere Laufwerksdiagramme und die nutzbare Kapazität bleibt beim Scrollen im Blick.\n• QNAP ist neu im NAS-Tab: QTS und QuTS hero, mit RAID 50 und 60, Triple Mirror und RAID-TP.\n• Auf dem iPad stehen die Hinweise zu jedem RAID-Level und System jetzt direkt auf der Seite, unter dem Rechner.\n• Jedes Infofenster endet mit „Über diese App“: Website, Teilen und deine Version.\n• Zeilenbeschriftungen wachsen jetzt mit den größten Textgrößen mit."
+ },
+ "es-ES": {
+  "subtitle": "Planificador de RAID y mejoras",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,paridad,disco duro,almacenamiento,calculadora,btrfs,zfs",
+  "whatsNew": "RAID Calculator ahora se llama NAS Calculator y estrena un diseño a juego con nascalculator.com.\n\n• Nuevo diseño: un resultado más grande, diagramas de discos más claros y la capacidad utilizable siempre a la vista al desplazarte.\n• QNAP llega a la pestaña NAS: QTS y QuTS hero, con RAID 50 y 60, Triple Mirror y RAID-TP.\n• En el iPad, las notas de cada nivel RAID y de cada sistema están ahora en la página, bajo la calculadora.\n• Cada panel de información termina con «Acerca de esta app»: la web, un botón para compartir y tu versión.\n• Las etiquetas de las filas ahora crecen con los tamaños de texto más grandes."
+ },
+ "es-MX": {
+  "subtitle": "Planificador de RAID y mejoras",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,paridad,disco duro,almacenamiento,calculadora,btrfs,zfs",
+  "whatsNew": "RAID Calculator ahora se llama NAS Calculator y estrena un diseño a juego con nascalculator.com.\n\n• Nuevo diseño: un resultado más grande, diagramas de discos más claros y la capacidad utilizable siempre a la vista al desplazarte.\n• QNAP llega a la pestaña NAS: QTS y QuTS hero, con RAID 50 y 60, Triple Mirror y RAID-TP.\n• En el iPad, las notas de cada nivel RAID y de cada sistema están ahora en la página, bajo la calculadora.\n• Cada panel de información termina con «Acerca de esta app»: la web, un botón para compartir y tu versión.\n• Las etiquetas de las filas ahora crecen con los tamaños de texto más grandes."
+ },
+ "fr-FR": {
+  "subtitle": "Stockage RAID, mises à niveau",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,parité,disque dur,calcul,homelab,btrfs,zfs,shr,snapraid",
+  "whatsNew": "RAID Calculator devient NAS Calculator, avec un nouveau design assorti à nascalculator.com.\n\n• Nouveau design : un résultat plus grand, des schémas de disques plus clairs et la capacité utilisable qui reste visible pendant le défilement.\n• QNAP rejoint l’onglet NAS : QTS et QuTS hero, avec RAID 50 et 60, Triple Mirror et RAID-TP.\n• Sur iPad, les notes de chaque niveau RAID et de chaque système figurent désormais sur la page, sous le calculateur.\n• Chaque panneau d’informations se termine par « À propos de l’app » : le site web, un bouton de partage et votre version.\n• Les libellés des lignes s’agrandissent désormais avec les plus grandes tailles de texte."
+ },
+ "it": {
+  "subtitle": "Pianifica RAID e aggiornamenti",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,parità,disco rigido,archiviazione,calcolatore,btrfs,zfs",
+  "whatsNew": "RAID Calculator diventa NAS Calculator, con un nuovo look in linea con nascalculator.com.\n\n• Nuovo design: un risultato più grande, diagrammi dei dischi più chiari e la capacità utilizzabile sempre in vista mentre scorri.\n• QNAP arriva nel pannello NAS: QTS e QuTS hero, con RAID 50 e 60, Triple Mirror e RAID-TP.\n• Su iPad, le note di ogni livello RAID e di ogni sistema ora sono nella pagina, sotto il calcolatore.\n• Ogni pannello informativo termina con “Informazioni sull’app”: il sito web, la condivisione e la tua versione.\n• Le etichette delle righe ora crescono con le dimensioni del testo più grandi."
+ },
+ "ja": {
+  "subtitle": "RAIDストレージとアップグレード計画",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,パリティ,ハードディスク,hdd,容量,計算,ホームラボ,btrfs,zfs,shr,snapraid",
+  "whatsNew": "RAID CalculatorはNAS Calculatorになりました。nascalculator.comに合わせた新しいデザインです。\n\n• 新しいデザイン：結果を大きく、ドライブの図をより見やすくしました。スクロールしても使用可能容量が常に表示されます。\n• NASタブにQNAPを追加：QTSとQuTS hero、RAID 50、RAID 60、Triple Mirror、RAID-TPに対応しています。\n• iPadでは、各RAIDレベルとシステムの説明が計算機の下に表示されるようになりました。\n• すべての情報パネルの最後に「このアプリについて」を追加：ウェブサイト、共有ボタン、バージョンを確認できます。\n• 行のラベルが、最大の文字サイズに合わせて大きくなるようになりました。"
+ },
+ "ko": {
+  "subtitle": "RAID 스토리지와 업그레이드 계획",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,패리티,하드디스크,드라이브,홈랩,btrfs,zfs,shr,snapraid,raid1,raid0",
+  "whatsNew": "RAID Calculator가 NAS Calculator로 이름을 바꾸고, nascalculator.com과 어울리는 새 디자인을 입었습니다.\n\n• 새로운 디자인: 더 큰 결과, 더 알아보기 쉬운 드라이브 도표, 스크롤해도 항상 보이는 사용 가능 용량.\n• NAS 탭에 QNAP 추가: QTS와 QuTS hero, RAID 50과 60, Triple Mirror, RAID-TP를 지원합니다.\n• iPad에서는 각 RAID 레벨과 시스템에 대한 설명이 계산기 아래 페이지에 표시됩니다.\n• 모든 정보 패널 끝에 ‘이 앱 정보’ 추가: 웹사이트, 공유 버튼, 사용 중인 버전을 확인할 수 있습니다.\n• 가장 큰 텍스트 크기에서도 행 레이블이 함께 커집니다."
+ },
+ "pt-BR": {
+  "subtitle": "Planeje seu RAID e ampliações",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,paridade,hd,disco,armazenamento,homelab,btrfs,zfs,shr",
+  "whatsNew": "O RAID Calculator agora se chama NAS Calculator, com um visual novo que combina com o nascalculator.com.\n\n• Novo design: um resultado maior, diagramas de discos mais claros e a capacidade utilizável sempre à vista enquanto você rola a tela.\n• O QNAP chega à aba NAS: QTS e QuTS hero, com RAID 50 e 60, Triple Mirror e RAID-TP.\n• No iPad, as notas de cada nível de RAID e de cada sistema agora ficam na página, abaixo da calculadora.\n• Todo painel de informações termina com “Sobre este app”: o site, um botão de compartilhar e a sua versão.\n• Os rótulos das linhas agora crescem com os maiores tamanhos de texto."
+ },
+ "ru": {
+  "subtitle": "Планировщик RAID и апгрейдов",
+  "keywords": "рейд,raid5,raid6,raid10,raidz,jbod,калькулятор,диск,жёсткий диск,хранилище,чётность,btrfs,zfs,shr",
+  "whatsNew": "RAID Calculator теперь называется NAS Calculator и получил новый дизайн в стиле nascalculator.com.\n\n• Новый дизайн: результат стал крупнее, схемы дисков понятнее, а полезная ёмкость остаётся на виду при прокрутке.\n• На вкладке NAS появился QNAP: QTS и QuTS hero, с RAID 50 и 60, Triple Mirror и RAID-TP.\n• На iPad пояснения к каждому уровню RAID и каждой системе теперь находятся прямо на странице, под калькулятором.\n• Каждая справочная панель заканчивается разделом «О приложении»: сайт, кнопка «Поделиться» и ваша версия.\n• Подписи строк теперь увеличиваются вместе с самыми крупными размерами текста."
+ },
+ "zh-Hans": {
+  "subtitle": "RAID 存储与升级规划工具",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,校验,硬盘,磁盘阵列,btrfs,家庭实验室,zfs,shr,snapraid,raid1,raid0",
+  "whatsNew": "RAID Calculator 现已更名为 NAS Calculator，并换上了与 nascalculator.com 一致的新外观。\n\n• 全新设计：结果更大，硬盘示意图更清晰，滚动时可用容量始终可见。\n• NAS 标签页新增 QNAP：支持 QTS 和 QuTS hero，以及 RAID 50、RAID 60、Triple Mirror 和 RAID-TP。\n• 在 iPad 上，各 RAID 级别和系统的说明现在直接显示在页面上，位于计算器下方。\n• 每个信息面板的末尾新增“关于此 App”：网站、分享按钮和你的版本号。\n• 行标签现在会随最大的文字大小一同放大。"
+ },
+ "zh-Hant": {
+  "subtitle": "RAID 儲存與升級規劃工具",
+  "keywords": "raid5,raid6,raid10,raid50,raid60,raidz,jbod,同位元,硬碟,磁碟陣列,btrfs,家用伺服器,zfs,shr,snapraid,raid1,raid0",
+  "whatsNew": "RAID Calculator 現已更名為 NAS Calculator，並換上與 nascalculator.com 一致的新外觀。\n\n• 全新設計：結果更大，硬碟示意圖更清楚，捲動時可用容量始終可見。\n• NAS 標籤頁新增 QNAP：支援 QTS 和 QuTS hero，以及 RAID 50、RAID 60、Triple Mirror 和 RAID-TP。\n• 在 iPad 上，各 RAID 層級和系統的說明現在直接顯示在頁面上，位於計算機下方。\n• 每個資訊面板的結尾新增「關於此 App」：網站、分享按鈕和你的版本。\n• 列標籤現在會隨最大的文字大小一同放大。"
+ }
+}
