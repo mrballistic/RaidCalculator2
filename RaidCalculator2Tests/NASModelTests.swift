@@ -10,8 +10,8 @@ import Testing
 struct NASModelTests {
 
     @Test func systemsInPickerOrder() {
-        #expect(NASSystem.allCases == [.synology, .unraid, .zfs, .snapraid, .btrfs])
-        #expect(NASSystem.allCases.map(\.rawValue) == ["synology", "unraid", "zfs", "snapraid", "btrfs"])
+        #expect(NASSystem.allCases == [.synology, .unraid, .zfs, .snapraid, .btrfs, .qnap])
+        #expect(NASSystem.allCases.map(\.rawValue) == ["synology", "unraid", "zfs", "snapraid", "btrfs", "qnap"])
     }
 
     @Test func namesAndKeys() {
@@ -20,6 +20,8 @@ struct NASModelTests {
         #expect(NASSystem.zfs.displayName == "ZFS")
         #expect(NASSystem.snapraid.displayName == "SnapRAID")
         #expect(NASSystem.btrfs.displayName == "Btrfs RAID1")
+        #expect(NASSystem.qnap.displayName == "QNAP")
+        #expect(NASSystem.qnap.notAffiliatedKey == "qnap_not_affiliated")
         #expect(NASSystem.btrfs.stringKeyPrefix == "btrfs")
         #expect(NASSystem.synology.notAffiliatedKey == "not_affiliated")
         #expect(NASSystem.unraid.notAffiliatedKey == "unraid_not_affiliated")
@@ -30,7 +32,7 @@ struct NASModelTests {
 
     @Test func bayAndParityRanges() {
         #expect(NASSystem.synology.bayRange == 2...12)
-        for system in [NASSystem.unraid, .zfs, .snapraid, .btrfs] {
+        for system in [NASSystem.unraid, .zfs, .snapraid, .btrfs, .qnap] {
             #expect(system.bayRange == 2...30)
         }
         #expect(NASSystem.synology.parityRange == nil)
@@ -38,6 +40,7 @@ struct NASModelTests {
         #expect(NASSystem.snapraid.parityRange == 1...6)
         #expect(NASSystem.zfs.parityRange == 1...3)
         #expect(NASSystem.btrfs.parityRange == nil)
+        #expect(NASSystem.qnap.parityRange == nil)
     }
 
     @Test func settingsParityPerSystem() {

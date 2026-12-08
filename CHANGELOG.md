@@ -2,6 +2,30 @@
 
 How RAID Calculator got from 1.3 to 1.7, newest first. Dates come from the release tags or, where there is no tag, the commit that finished the release. Requirement numbers (FR-*n*) refer to [prd.md](prd.md), and the implementation plans are in `docs/superpowers/plans/`.
 
+## 2.0 (unreleased)
+
+On branch `spike/datasheet`. Not tagged or uploaded yet.
+
+- **The Datasheet look,** shared with nascalculator.com: warm paper ground, Archivo type, heavy ink rules between sections, and monochrome patterned marks for data, parity, mirror and unused space. The accent colour is kept for things you can touch.
+- **Native controls in that look.** A system tab bar for RAID and NAS, the level or system name as the large title, system steppers, segmented pickers and menus, with Liquid Glass on the menus, the action buttons and the result bar that pins to the bottom once the figure scrolls away.
+- **QNAP** joins the NAS tab, with the same rules as the site: QTS and QuTS hero, RAID 1, 5, 6, 10, 50 and 60, plus Triple Mirror and RAID-TP on QuTS hero. Every drive counts as the smallest one installed, and RAID 50 and 60 take 2 to 10 subgroups. Translated into all eleven languages.
+- **iPad shows the info on the page.** In two columns the notes for the level or system sit in a full-width band under the calculator, as on the site, and the info button scrolls to them. iPhone keeps the sheet.
+- **NAS Calculator** is the name on the home screen, matching the site. The App Store name is changed in App Store Connect.
+- **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com, a share button, and the version with its build number. The build number is the deploy workflow’s GitHub run number (`deploy.yml`), so a TestFlight build can be matched to its run; a local build shows 1.
+
+**Fixed**
+
+- A crash on launch or while scrolling (`EXC_BREAKPOINT` on `com.apple.SwiftUI.AsyncRenderer`). The colour tokens resolved light or dark inside a main-actor closure, and SwiftUI calls it from its render thread. `DS.dynamic` is now `nonisolated`.
+
+- Emptying the drive size field keeps the row and its “Enter a drive size.” prompt above the keyboard.
+- At the largest text sizes, row titles and stepper counts now grow with the text.
+
+**Under the hood**
+
+- UI tests updated for the new layout: titles are the level or system name, rows are scrolled clear of the floating bars before a tap, and iPad shows the notes on the page. 58 tests on iPhone (6 iPad-only skips) and on iPad Pro 13-inch.
+- `NASSettings` decodes each field with `decodeIfPresent`, so settings saved before QNAP existed still load.
+- `QNAPCalculatorTests` mirrors the site’s `tests/core/qnap.test.ts` case for case.
+
 ## 1.7.1
 
 - **Russian,** for eleven languages. Number phrases are worded so they never need a Russian plural form (“Дисков: 4”), since the catalog has no plural variations.

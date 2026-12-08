@@ -230,7 +230,7 @@ struct NASViewModelTests {
         model.setBayCount(14)
         for bay in 0..<14 { model.setSize(8, forBay: bay) }
         let rows = model.comparison
-        #expect(rows.count == 5)
+        #expect(rows.count == 6)
         #expect(rows.first { $0.system == .synology }?.bayLimit == 12)
         #expect(rows.filter { $0.system != .synology }.allSatisfy { $0.bayLimit == nil })
         let unraid = rows.first { $0.system == .unraid }

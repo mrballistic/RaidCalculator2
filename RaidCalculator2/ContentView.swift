@@ -424,9 +424,19 @@ struct CountStepper: View {
     /// On the count, so UI tests can read it at any text size.
     let identifier: String
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.dsStacked) private var stacked
 
     var body: some View {
-        if dynamicTypeSize.isAccessibilitySize {
+        if stacked, !dynamicTypeSize.isAccessibilitySize {
+            // Outside a Form a Stepper swallows its label, so the title and
+            // the count would vanish for VoiceOver; lay the row out by hand.
+            HStack(spacing: 12) {
+                Text(title)
+                Spacer(minLength: 8)
+                count.accessibilityLabel(Text(verbatim: "\(title), \(value.formatted())"))
+                Stepper(title, value: $value, in: range).labelsHidden()
+            }
+        } else if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
                     .accessibilityHidden(true)  // the count below carries it
@@ -682,7 +692,7 @@ struct DriveStrip: View {
                         ForEach(0..<groupCount, id: \.self) { group in
                             HStack(spacing: barSpacing) {
                                 ForEach(groupRange(group), id: \.self) { index in
-                                    bar(for: roles[index])
+                                    bar(for: roles[index], compact: roles.count > 12)
                                         .frame(width: width, height: barHeight)
                                 }
                             }
@@ -695,7 +705,7 @@ struct DriveStrip: View {
                     ZStack(alignment: .leading) {
                         HStack(spacing: barSpacing) {
                             ForEach(roles.indices, id: \.self) { index in
-                                bar(for: roles[index])
+                                bar(for: roles[index], compact: roles.count > 12)
                                     .frame(width: width, height: barHeight)
                                     .padding(.leading, isGroupStart(index) ? groupGap : 0)
                             }
@@ -720,8 +730,8 @@ struct DriveStrip: View {
                 HStack(spacing: 14) { legend }
                 VStack(alignment: .leading, spacing: 4) { legend }
             }
-            .font(.caption)
-            .foregroundStyle(.secondary)
+            .dsType(13, weight: 600)
+            .foregroundStyle(DS.ink2)
         }
         // The summary, then one element per group followed by one per drive in it, so VoiceOver reads the structure.
         .accessibilityRepresentation {
@@ -756,24 +766,22 @@ struct DriveStrip: View {
     private var legend: some View {
         ForEach(presentRoles, id: \.self) { role in
             HStack(spacing: 5) {
-                bar(for: role)
-                    .frame(width: 10, height: 10)
+                bar(for: role, compact: true)
+                    .frame(width: 14, height: 12)
                 Text(Self.name(of: role))
             }
         }
     }
 
-    /// One view type for every role, so a role change recolors a bar in
-    /// place instead of replacing it.
-    private func bar(for role: DriveRole) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 4, style: .continuous)
-        let (fill, stroke): (Color, Color) = switch role {
-        case .data: (Color.dataFill, .clear)
-        case .parity: (.indigo, .clear)
-        case .mirror: (Color.dataFill.opacity(0.22), Color.dataFill)
+    /// One view type for every role, so a role change redraws a bar in
+    /// place instead of replacing it. Monochrome: roles differ by pattern.
+    private func bar(for role: DriveRole, compact: Bool = false) -> some View {
+        let segment: SegmentRole = switch role {
+        case .data: .data
+        case .parity: .parity
+        case .mirror: .mirror
         }
-        return shape.fill(fill)
-            .overlay(shape.strokeBorder(stroke, lineWidth: 1.5))
+        return DSSegment(role: segment, compact: compact)
     }
 
     private var accessibilitySummary: String {

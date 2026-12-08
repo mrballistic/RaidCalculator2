@@ -22,7 +22,7 @@ struct InfoSheetCopyTests {
         #expect(key.localized().contains("128 GiB"), "missing or wrong \(key)")
     }
 
-    @Test(arguments: [NASSystem.synology, .unraid, .zfs, .snapraid, .btrfs])
+    @Test(arguments: NASSystem.allCases)
     func everySystemHasItsSheetCopy(system: NASSystem) {
         for field in ["description", "pros", "cons", "use_cases", "calculation"] {
             let key = "\(system.stringKeyPrefix)_\(field)"

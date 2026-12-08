@@ -63,9 +63,18 @@ final class NASViewModel {
         CurrentSummary(
             usable: calculator.calculate(current).usableCapacity,
             system: current.system,
-            typeLabel: current.system == .synology ? current.settings.synologyType.rawValue : nil,
+            typeLabel: Self.typeLabel(current),
             bays: current.bays.count
         )
+    }
+
+    /// Synology's RAID type, or QNAP's operating system and type; the other systems have none.
+    private static func typeLabel(_ setup: NASSetup) -> String? {
+        switch setup.system {
+        case .synology: setup.settings.synologyType.rawValue
+        case .qnap: "\(setup.settings.qnapOS.displayName) \(setup.settings.qnapType.displayName)"
+        case .unraid, .zfs, .snapraid, .btrfs: nil
+        }
     }
 
     var differsFromCurrent: Bool { !setup.isEquivalent(to: current) }
@@ -159,6 +168,9 @@ final class NASViewModel {
             guard let range = system.parityRange, let value = result.parity(for: system) else { continue }
             result.setParity(min(max(value, range.lowerBound), range.upperBound), for: system)
         }
+        let groups = QNAPCalculator.groupsRange
+        result.qnapGroups = min(max(result.qnapGroups, groups.lowerBound), groups.upperBound)
+        result.setQNAPOS(result.qnapOS)
         return result
     }
 
@@ -207,7 +219,7 @@ final class NASViewModel {
 struct CurrentSummary {
     var usable: Double
     var system: NASSystem
-    /// Synology's RAID type; the other systems have none.
+    /// Synology's RAID type, or QNAP's operating system and type; the other systems have none.
     var typeLabel: String?
     var bays: Int
 }
