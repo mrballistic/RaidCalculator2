@@ -8,7 +8,12 @@
 The folder holds one directory per language (en, es, fr-style names as compose.py writes them),
 each with a directory per device size. For every App Store locale of the editable version, each
 display type below has its screenshots deleted and the composed ones uploaded in file-name order.
-Display types not listed (iPhone Duo) are left alone. Only prints unless --go is given; nothing
+Display types not listed (iPhone Duo) are left alone unless named with --slot:
+
+    $R marketing/screenshots/2.0/store --slot APP_IPHONE_DUO=duo-outer-1398x2034 --only ja --go
+
+(the translated listings show the closed Duo in portrait; English shows both displays in
+landscape, which is a set composed by hand from two folders). Only prints unless --go is given; nothing
 here submits the app for review. Key handling as in scripts/asc_listing.py.
 """
 import argparse
@@ -74,8 +79,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("folder")
     ap.add_argument("--only", action="append", help="a language folder to do (repeatable); default all")
+    ap.add_argument("--slot", action="append", metavar="TYPE=FOLDER",
+                    help="do these display types instead of the usual three (repeatable), "
+                         "e.g. APP_IPHONE_DUO=duo-outer-1398x2034")
     ap.add_argument("--go", action="store_true", help="do it (default: only show)")
     args = ap.parse_args()
+    slots = dict(s.split("=", 1) for s in args.slot) if args.slot else SLOTS
 
     asc = Asc(token(load_env()))
     app_id = asc.call("GET", "/apps", params={"filter[bundleId]": BUNDLE_ID})["data"][0]["id"]
@@ -98,7 +107,7 @@ def main() -> None:
             sets = {s["attributes"]["screenshotDisplayType"]: s for s in asc.call(
                 "GET", f"/appStoreVersionLocalizations/{locs[locale]['id']}/appScreenshotSets",
                 params={"limit": 50, "include": "appScreenshots"})["data"]}
-            for slot, device in SLOTS.items():
+            for slot, device in slots.items():
                 folder = os.path.join(args.folder, lang, device)
                 files = sorted(f for f in os.listdir(folder) if f.endswith(".png")) if os.path.isdir(folder) else []
                 if not files:
