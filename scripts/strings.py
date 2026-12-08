@@ -2,6 +2,7 @@
 """Add, remove and check strings in RaidCalculator2/Localizable.xcstrings.
 
   scripts/strings.py add new-strings.json   # {"key": {"en": "…", "es": "…", …}}
+  scripts/strings.py export copy.json       # every key in the same shape as add, for review
   scripts/strings.py remove key [key …]
   scripts/strings.py merge ru ru.json        # {"key": "…"}: add one language to every existing key
   scripts/strings.py check                   # every language in LANGS, matching specifiers
@@ -73,6 +74,19 @@ def merge(lang, path):
     print(f"merged {lang} into {len(wanted)} key(s)")
 
 
+def export(path):
+    """Writes every translated key as {"key": {"en": "…", …}}, English first,
+    so an edited copy goes straight back in with add."""
+    out = {}
+    for key, entry in sorted(load()["strings"].items()):
+        localizations = entry.get("localizations")
+        if not localizations or entry.get("shouldTranslate") is False:
+            continue
+        out[key] = {lang: localizations.get(lang, {}).get("stringUnit", {}).get("value", "") for lang in LANGS}
+    pathlib.Path(path).write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"exported {len(out)} key(s) to {path}")
+
+
 def remove(keys):
     doc = load()
     for key in keys:
@@ -108,6 +122,8 @@ if __name__ == "__main__":
     command, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
     if command == "add" and len(args) == 1:
         add(args[0])
+    elif command == "export" and len(args) == 1:
+        export(args[0])
     elif command == "remove" and args:
         remove(args)
     elif command == "merge" and len(args) == 2:
