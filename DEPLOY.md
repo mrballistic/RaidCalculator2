@@ -32,7 +32,7 @@ Runs on a `v*` tag push or **Actions → Deploy to App Store Connect → Run wor
 
 1. Runs `ios.yml` as its gate (strings check and unit tests).
 2. Waits for approval in the `app-store` environment. The environment has a required reviewer and admits only `v*` tags, so a manual run has to be dispatched from a `v*` tag ref.
-3. Sets the build number to the workflow run number, so it always increases. A tag sets the marketing version (`v1.7.0` → `1.7.0`) and must look like `vMAJOR.MINOR[.PATCH]`; a manual run keeps the project’s `MARKETING_VERSION`.
+3. Sets the build number to the commit count (`git rev-list --count HEAD`), the same number `scripts/ios-testflight.sh` uses, so it increases with every commit and names one. A tag sets the marketing version (`v1.7.0` → `1.7.0`) and must look like `vMAJOR.MINOR[.PATCH]`; a manual run keeps the project’s `MARKETING_VERSION`.
 4. Checks that the team ID, key ID and issuer ID secrets are set.
 5. Archives Release for `generic/platform=iOS` with automatic, cloud-managed signing through an App Store Connect API key, on the `xcode-27` runner with Xcode 27.1 (60-minute timeout).
 6. Exports with `ExportOptions.plist` (`app-store-connect`, `upload`), which uploads the build to App Store Connect, then deletes the key file and writes a summary (bundle ID, version, build, commit).
@@ -93,7 +93,7 @@ In order:
 4. **Store assets:** capture and compose with `scripts/store-assets/` (see its [README](scripts/store-assets/README.md); deliverables and sizes in [docs/app-store-assets-brief.md](docs/app-store-assets-brief.md)). Check every PNG’s size and that it has no alpha channel.
 5. **Listings:** have a native speaker check the localized listings. Don’t submit machine translations unreviewed.
 6. **Featuring nomination:** draft it in App Store Connect once the version exists. It needs three weeks’ lead time, so submit it as early as the build and assets allow.
-7. **Archive and upload, locally** (as for 1.7.0): in Xcode 27.1, the release build, select **Any iOS Device**, then Product → Archive, then Distribute App → App Store Connect → Upload. Make the build number higher than any already uploaded for that version.
+7. **Archive and upload, locally** (as for 1.7.0 and 2.0): `scripts/ios-testflight.sh` archives with the release Xcode and prints the archive path; `scripts/ios-testflight.sh --upload` also uploads it. It signs with the team’s App Store Connect API key, read from `~/.appstoreconnect/` (never from the repo), and sets the build number to the commit count. Run it without `--upload` first.
 8. **Or from CI,** only once the runner’s Xcode is a release build:
 
    ```bash
@@ -120,7 +120,7 @@ In order:
 | Symptom | Fix |
 |---|---|
 | `No profiles for '<bundle ID>' were found`, or a cloud signing permission error | The API key lacks certificate access. Give it Admin. |
-| `The bundle version must be higher than the previously uploaded version` | You re-ran an old workflow run. Start a new run so the run number increases. |
+| `The bundle version must be higher than the previously uploaded version` | That commit count was already uploaded for this version. Upload from a newer commit. |
 | `Tag … is not vMAJOR.MINOR[.PATCH]` | Use a tag like `v1.8.0`. |
 | `The train version … is closed for new build submissions` | That version is already approved or released. Use a higher version. |
 | Upload rejected because of the SDK or Xcode build (beta) | The archive was built with a beta Xcode. Archive locally with the release Xcode. |

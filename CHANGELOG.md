@@ -11,7 +11,7 @@ On branch `spike/datasheet`. Not tagged or uploaded yet.
 - **QNAP** joins the NAS tab, with the same rules as the site: QTS and QuTS hero, RAID 1, 5, 6, 10, 50 and 60, plus Triple Mirror and RAID-TP on QuTS hero. Every drive counts as the smallest one installed, and RAID 50 and 60 take 2 to 10 subgroups. Translated into all eleven languages.
 - **iPad shows the info on the page.** In two columns the notes for the level or system sit in a full-width band under the calculator, as on the site, and the info button scrolls to them. iPhone keeps the sheet.
 - **NAS Calculator** is the name on the home screen, matching the site. The App Store name is changed in App Store Connect.
-- **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com, a share button, and the version with its build number. The build number is the deploy workflow’s GitHub run number (`deploy.yml`), so a TestFlight build can be matched to its run; a local build shows 1.
+- **About this app,** at the end of every info panel: the NAS Calculator wordmark (the site’s `wordmark.svg`), a link to nascalculator.com, a share button, and the version with its build number. The build number is the commit count, set by `deploy.yml` and `scripts/ios-testflight.sh`, so a TestFlight build can be matched to its commit; a build run from Xcode shows 1.
 
 **Fixed**
 
@@ -22,6 +22,7 @@ On branch `spike/datasheet`. Not tagged or uploaded yet.
 
 **Under the hood**
 
+- `scripts/ios-testflight.sh` archives and, with `--upload`, uploads to TestFlight from this Mac, following the-dungeon-hates-you’s script.
 - UI tests updated for the new layout: titles are the level or system name, rows are scrolled clear of the floating bars before a tap, and iPad shows the notes on the page. 58 tests on iPhone (6 iPad-only skips) and on iPad Pro 13-inch.
 - `NASSettings` decodes each field with `decodeIfPresent`, so settings saved before QNAP existed still load.
 - `QNAPCalculatorTests` mirrors the site’s `tests/core/qnap.test.ts` case for case.

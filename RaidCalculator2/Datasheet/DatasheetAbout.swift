@@ -13,7 +13,7 @@ enum AppInfo {
 
     /// Marketing version, e.g. “2.0”.
     static var version: String { value("CFBundleShortVersionString") }
-    /// Build number: the deploy workflow's GitHub run number (deploy.yml), 1 for a local build.
+    /// Build number: the commit count, set by deploy.yml and scripts/ios-testflight.sh; 1 for a build from Xcode.
     static var build: String { value("CFBundleVersion") }
 
     static var versionLine: String { String(format: "version_build".localized(), version, build) }
