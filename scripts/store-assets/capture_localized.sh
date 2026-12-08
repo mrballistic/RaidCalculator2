@@ -5,16 +5,17 @@
 #   scripts/store-assets/capture_localized.sh iphone|ipad <lang> [<lang>...]
 #   e.g. scripts/store-assets/capture_localized.sh iphone fr de ja
 #
-# Languages: es fr it ja de zh-Hant zh-Hans ko pt-BR ru (en is the 1.7.0 set).
+# Languages: en es fr it ja de zh-Hant zh-Hans ko pt-BR ru. VERSION (default 2.0) names
+# the folder under marketing/screenshots; before 2.0, English was the 1.7.0 set.
 # For each language it sets the Simulator's own language too (so the iPad
 # status bar's date matches), reboots it, overrides the status bar, then runs
 # the StoreScreenshots UI test in light and in dark. Raws go to
-# marketing/screenshots/1.7.1/raw/<lang>/<set>/ (never overwritten: a re-run
-# adds -v2, -v3...), composed images to marketing/screenshots/1.7.1/store/<lang>/.
+# marketing/screenshots/$VERSION/raw/<lang>/<set>/ (never overwritten: a re-run
+# adds -v2, -v3...), composed images to marketing/screenshots/$VERSION/store/<lang>/.
 #
 # WEB=1 captures the extra scenes the website uses instead (iPhone: rebuild
 # caution light, saved setup and RAID 10 dark; iPad: saved setup light, 30
-# bays dark) into marketing/screenshots/1.7.1/web/<lang>/<set>/, without
+# bays dark) into marketing/screenshots/$VERSION/web/<lang>/<set>/, without
 # composing; scripts/www_shots.py turns them into the site's images.
 #
 # Env: UDID (default: iPhone 17 Pro Max or iPad Pro 13-inch (M5)),
@@ -24,22 +25,29 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="$(cd "$HERE/../.." && pwd)"
-PY="${PY:-/tmp/raid-assets/venv/bin/python}"
-DD=/tmp/raid-171/dd
+VERSION="${VERSION:-2.0}"
+WORK="${WORK:-/tmp/raid-store}"
+PY="${PY:-$WORK/venv/bin/python}"
+DD="$WORK/dd"
+mkdir -p "$WORK"
+
+# The newest Simulator with this name, so the script survives a recreated device.
+sim() { xcrun simctl list devices available | sed -n "s/^ *$1 (\([0-9A-F-]*\)).*/\1/p" | tail -1; }
 
 case "${1:-}" in
-  iphone) DEFAULT=D1CFAB45-141B-4C12-B10B-846FDC2593C3; SET=iphone-1320x2868; W=1320; H=2868 ;;
-  ipad)   DEFAULT=31B61869-9A85-4093-A059-5B67FDBAC8E0; SET=ipad-2064x2752; W=2064; H=2752 ;;
+  iphone) DEFAULT="$(sim 'iPhone 17 Pro Max')"; SET=iphone-1320x2868; W=1320; H=2868 ;;
+  ipad)   DEFAULT="$(sim 'iPad Pro 13-inch (M5)')"; SET=ipad-2064x2752; W=2064; H=2752 ;;
   *) echo "usage: $0 iphone|ipad <lang>..." >&2; exit 2 ;;
 esac
 KIND=$1; shift
 [ $# -gt 0 ] || { echo "name at least one language" >&2; exit 2; }
 U="${UDID:-$DEFAULT}"
-[ -x "$PY" ] || { echo "Pillow venv missing: python3 -m venv /tmp/raid-assets/venv && /tmp/raid-assets/venv/bin/pip install pillow" >&2; exit 1; }
+[ -n "$U" ] || { echo "no Simulator: create an iPhone 17 Pro Max or iPad Pro 13-inch (M5), or set UDID" >&2; exit 1; }
+[ -x "$PY" ] || { echo "Pillow venv missing: python3 -m venv $WORK/venv && $WORK/venv/bin/pip install pillow" >&2; exit 1; }
 
 locale_for() {
   case "$1" in
-    es) echo es_ES ;; fr) echo fr_FR ;; it) echo it_IT ;; ja) echo ja_JP ;; de) echo de_DE ;;
+    en) echo en_US ;; es) echo es_ES ;; fr) echo fr_FR ;; it) echo it_IT ;; ja) echo ja_JP ;; de) echo de_DE ;;
     zh-Hant) echo zh_TW ;; zh-Hans) echo zh_CN ;; ko) echo ko_KR ;; pt-BR) echo pt_BR ;; ru) echo ru_RU ;;
     *) echo "unsupported language: $1" >&2; exit 2 ;;
   esac
@@ -47,17 +55,17 @@ locale_for() {
 
 echo "Building for testing…"
 xcodebuild build-for-testing -project "$REPO/RAID Calculator.xcodeproj" -scheme "RAID Calc" \
-  -destination "id=$U" -derivedDataPath "$DD" > /tmp/raid-171/build.log 2>&1 \
-  || { tail -20 /tmp/raid-171/build.log; exit 1; }
+  -destination "id=$U" -derivedDataPath "$DD" > $WORK/build.log 2>&1 \
+  || { tail -20 $WORK/build.log; exit 1; }
 
 cleanup() { xcrun simctl status_bar "$U" clear >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 
 for lang in "$@"; do
   loc=$(locale_for "$lang")
-  if [ "${WEB:-0}" = 1 ]; then RAW="$REPO/marketing/screenshots/1.7.1/web/$lang/$SET"
-  else RAW="$REPO/marketing/screenshots/1.7.1/raw/$lang/$SET"; fi
-  TMP="$(mktemp -d /tmp/raid-171/shots.XXXXXX)"
+  if [ "${WEB:-0}" = 1 ]; then RAW="$REPO/marketing/screenshots/$VERSION/web/$lang/$SET"
+  else RAW="$REPO/marketing/screenshots/$VERSION/raw/$lang/$SET"; fi
+  TMP="$(mktemp -d $WORK/shots.XXXXXX)"
   echo "== $lang ($loc) on $SET"
 
   # The Simulator's own language, for its status bar; it takes effect on boot.
@@ -89,8 +97,8 @@ for lang in "$@"; do
     TEST_RUNNER_STORE_WEB="${WEB:-}" TEST_RUNNER_STORE_SHOTS_DIR="$TMP" TEST_RUNNER_STORE_LANG="$lang" TEST_RUNNER_STORE_LOCALE="$loc" TEST_RUNNER_STORE_MODE="$mode" \
       xcodebuild test-without-building -project "$REPO/RAID Calculator.xcodeproj" -scheme "RAID Calc" \
       -destination "id=$U" -derivedDataPath "$DD" -parallel-testing-enabled NO "${only[@]}" \
-      > "/tmp/raid-171/test-$KIND-$lang-$mode.log" 2>&1 \
-      || { grep -E "error:|failed" "/tmp/raid-171/test-$KIND-$lang-$mode.log" | head -10; exit 1; }
+      > "$WORK/test-$KIND-$lang-$mode.log" 2>&1 \
+      || { grep -E "error:|failed" "$WORK/test-$KIND-$lang-$mode.log" | head -10; exit 1; }
   done
 
   # Keep every capture, checked for size, without overwriting an earlier raw.
@@ -105,7 +113,7 @@ for lang in "$@"; do
   echo "  $(ls "$TMP" | wc -l | tr -d ' ') raws in $RAW"
   rm -r "$TMP"
 
-  [ "${WEB:-0}" = 1 ] || "$PY" "$HERE/compose.py" --lang "$lang" --only "${KIND}-" --contact
+  [ "${WEB:-0}" = 1 ] || "$PY" "$HERE/compose.py" --version "$VERSION" --lang "$lang" --only "${KIND}-" --contact
 done
 
 # Back to English for whoever uses the Simulator next.

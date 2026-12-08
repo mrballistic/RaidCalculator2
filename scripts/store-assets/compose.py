@@ -33,7 +33,15 @@ SF = "/System/Library/Fonts/SFNS.ttf"
 BACKGROUNDS = {
     "orange": {"bg": (0xFF, 0x95, 0x00), "ink": (0x1C, 0x19, 0x17)},
     "indigo": {"bg": (0x58, 0x56, 0xD6), "ink": (0xFF, 0xFF, 0xFF)},
+    # 2.0, the Datasheet look: paper with ink type, and the accent with paper type.
+    "paper": {"bg": (0xF7, 0xF3, 0xEA), "ink": (0x0B, 0x0B, 0x0B)},
+    "accent": {"bg": (0xC2, 0x25, 0x00), "ink": (0xF7, 0xF3, 0xEA)},
 }
+# From 2.0 the sets keep their alternation but wear the Datasheet colours.
+DATASHEET_BG = {"orange": "paper", "indigo": "accent"}
+DATASHEET = False  # set by --version 2.0 and later
+ARCHIVO = os.path.join(REPO, "RaidCalculator2/Datasheet/Archivo.ttf")
+NO_ARCHIVO = {"ru"}  # Archivo has no Cyrillic; those headlines stay in SF Pro
 
 # Screen corner radius and bezel, as fractions of the screen's short side.
 # iPhone 17 Pro Max: about 62 pt corners on a 440 pt wide screen.
@@ -71,10 +79,15 @@ def _pingfang():
     import glob
     found = glob.glob("/System/Library/AssetsV2/com_apple_MobileAsset_Font*/*/AssetData/PingFang.ttc")
     return found[0] if found else None
+# macOS 27 ships PingFang only in Apple's hvgl variable format, which FreeType (so Pillow)
+# cannot read; without the static asset the headlines fall back to Heiti TC Medium and
+# Hiragino Sans GB W6.
+_STATIC_PINGFANG = _pingfang()
 CJK_FACES = {
     "ja": ("/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc", 0),   # Hiragino Sans W7
-    "zh-Hant": (_pingfang(), 10),                                 # PingFang TC Semibold
-    "zh-Hans": (_pingfang(), 11),                                 # PingFang SC Semibold
+    # PingFang TC / SC Semibold when the static faces exist.
+    "zh-Hant": (_STATIC_PINGFANG, 10) if _STATIC_PINGFANG else ("/System/Library/Fonts/STHeiti Medium.ttc", 0),
+    "zh-Hans": (_STATIC_PINGFANG, 11) if _STATIC_PINGFANG else ("/System/Library/Fonts/Hiragino Sans GB.ttc", 2),
     "ko": ("/System/Library/Fonts/AppleSDGothicNeo.ttc", 6),      # Apple SD Gothic Neo Bold
 }
 # Languages written without spaces between words, wrapped by character.
@@ -86,6 +99,11 @@ def font(px, weight=700):
     if LANG in CJK_FACES:
         path, index = CJK_FACES[LANG]
         return ImageFont.truetype(path, max(8, round(px)), index=index)
+    if DATASHEET and LANG not in NO_ARCHIVO:
+        f = ImageFont.truetype(ARCHIVO, max(8, round(px)))
+        # Axes: Weight, Width. Headlines (700) are set in ExtraBold.
+        f.set_variation_by_axes([800 if weight >= 700 else weight, 100])
+        return f
     f = ImageFont.truetype(SF, max(8, round(px)))
     # Axes: Width, Optical Size, GRAD, Weight. 96 is the display cut.
     f.set_variation_by_axes([100, 96, 400, weight])
@@ -246,6 +264,8 @@ def compose(raw, out, size, bg, headline, kind, text_frac=0.20, bleed=False, eye
     if eyebrow:
         check_copy(eyebrow)
     W, H = size
+    if DATASHEET:
+        bg = DATASHEET_BG.get(bg, bg)
     pal = BACKGROUNDS[bg]
     canvas = Image.new("RGBA", size, pal["bg"] + (255,))
     d = ImageDraw.Draw(canvas)
@@ -466,7 +486,7 @@ def compose_centered(raw, out, size, kind, headline, key, debug=False):
     of the safe rect and the key content fits beneath it."""
     W, H = size
     sx0, sy0, sx1, sy1 = SAFE_RECTS[size]
-    pal = BACKGROUNDS["orange"]
+    pal = BACKGROUNDS["paper" if DATASHEET else "orange"]
     canvas = Image.new("RGBA", size, pal["bg"] + (255,))
     d = ImageDraw.Draw(canvas)
     shot = Image.open(raw)
@@ -540,14 +560,23 @@ def main():
     p.add_argument("--bg", choices=sorted(BACKGROUNDS))
     p.add_argument("--device", choices=sorted(DEVICES), default="iphone")
     p.add_argument("--headline")
-    p.add_argument("--lang", choices=sorted(HEADLINES), help="1.7.1 localized iPhone and iPad sets, from marketing/screenshots/1.7.1/raw/<lang>")
+    p.add_argument("--lang", choices=sorted(HEADLINES) + ["en"], help="localized iPhone and iPad sets, from marketing/screenshots/<version>/raw/<lang>")
+    p.add_argument("--version", default="1.7.1",
+                   help="the folder under marketing/screenshots; 2.0 and later use the Datasheet look and keep English under <version>/raw/en too")
     a = p.parse_args()
-    global RAW, OUT, LANG
+    global RAW, OUT, LANG, DATASHEET
+    DATASHEET = tuple(int(v) for v in a.version.split(".")[:2]) >= (2, 0)
     shots = SHOTS
+    if DATASHEET and (a.lang or "en") == "en":
+        a.lang = None
+        RAW = os.path.join(REPO, "marketing/screenshots", a.version, "raw/en")
+        OUT = os.path.join(REPO, "marketing/screenshots", a.version, "store/en")
+    if a.lang == "en":
+        p.error("English before 2.0 is the 1.7.0 set: run without --lang")
     if a.lang:
         LANG = a.lang
-        RAW = os.path.join(REPO, "marketing/screenshots/1.7.1/raw", a.lang)
-        OUT = os.path.join(REPO, "marketing/screenshots/1.7.1/store", a.lang)
+        RAW = os.path.join(REPO, "marketing/screenshots", a.version, "raw", a.lang)
+        OUT = os.path.join(REPO, "marketing/screenshots", a.version, "store", a.lang)
         table = HEADLINES[a.lang]
         shots = [s[:6] + (table[s[6]],) for s in SHOTS if s[0].startswith(LOCALIZED_SETS)]
     if a.raw:
