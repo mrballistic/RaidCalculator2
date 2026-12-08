@@ -11,6 +11,7 @@ display type below has its screenshots deleted and the composed ones uploaded in
 Display types not listed (iPhone Duo) are left alone unless named with --slot:
 
     $R marketing/screenshots/2.0/store --slot APP_IPHONE_DUO=duo-outer-1398x2034 --only ja --go
+    $R marketing/screenshots/2.0/store --slot APP_IPHONE_DUO=duo-outer-1398x2034+duo-inner-2853x2007 --go
 
 (the translated listings show the closed Duo in portrait; English shows both displays in
 landscape, which is a set composed by hand from two folders). Only prints unless --go is given; nothing
@@ -108,10 +109,15 @@ def main() -> None:
                 "GET", f"/appStoreVersionLocalizations/{locs[locale]['id']}/appScreenshotSets",
                 params={"limit": 50, "include": "appScreenshots"})["data"]}
             for slot, device in slots.items():
-                folder = os.path.join(args.folder, lang, device)
-                files = sorted(f for f in os.listdir(folder) if f.endswith(".png")) if os.path.isdir(folder) else []
+                # FOLDER may be several joined with "+": their images, in that order, fill the slot.
+                files = []
+                for part in device.split("+"):
+                    folder = os.path.join(args.folder, lang, part)
+                    if os.path.isdir(folder):
+                        files += [os.path.join(part, f) for f in sorted(os.listdir(folder)) if f.endswith(".png")]
+                folder = os.path.join(args.folder, lang)
                 if not files:
-                    print(f"{locale:8} {slot}: no images in {folder}, left alone")
+                    print(f"{locale:8} {slot}: no images in {folder}/{device}, left alone")
                     continue
                 current = sets.get(slot)
                 old = current["relationships"]["appScreenshots"]["data"] if current else []
